@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patrimonio Vivo: Documentos, Apellidos, Ruta Caminable, Leyendas y Reto — Anserma Histórica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='20' fill='%23fff'/%3E%3Crect y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='12' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='24' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='36' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='48' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body data-page="patrimonio" class="font-sans text-tinta-800 antialiased">
+  <div id="site-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+    <!-- CABECERA -->
+    <section class="rounded-3xl bg-gradient-to-br from-oro-50 via-pergamino-50 to-cafetal-50 border border-oro-300/80 p-7 sm:p-11 shadow-editorial space-y-5">
+      <div class="max-w-4xl space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-cartilla">Patrimonio Vivo e Interactivo</span>
+          <span class="badge-complemento">5 Módulos de Profundización Histórica</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-extrabold text-tinta-900 leading-tight">
+          Documentos, Raíces, <span class="text-cafetal-700">Ruta Caminable</span> y Desafío Escolar
+        </h1>
+        <p class="text-base sm:text-lg text-tinta-700 leading-relaxed">
+          Sumérgete en la memoria viva de Anserma: lee <strong>documentos originales comentados</strong>, rastrea las <strong>raíces y apellidos</strong> del municipio, camina por su <strong>ruta patrimonial con Google Maps</strong>, disfruta sus <strong>leyendas y el Himno</strong>, y pon a prueba tus conocimientos en el <strong>Desafío de la Cátedra de Anserma</strong>.
+        </p>
+      </div>
+      <!-- Accesos rápidos internos -->
+      <div class="flex flex-wrap gap-2 pt-1">
+        <a href="#documentos" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-pergamino-100 hover:bg-oro-100 text-tinta-900 border border-pergamino-300 transition-colors">📜 Documentos Primarios</a>
+        <a href="#raices-apellidos" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-pergamino-100 hover:bg-oro-100 text-tinta-900 border border-pergamino-300 transition-colors">🧬 Raíces y Apellidos</a>
+        <a href="#ruta-caminable" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-pergamino-100 hover:bg-oro-100 text-tinta-900 border border-pergamino-300 transition-colors">🚶 Ruta Caminable (Google Maps)</a>
+        <a href="#tradicion-oral" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-pergamino-100 hover:bg-oro-100 text-tinta-900 border border-pergamino-300 transition-colors">🎭 Leyendas e Himno</a>
+        <a href="#desafio-catedra" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 transition-colors">🎓 Desafío Cátedra (Quiz)</a>
+      </div>
+    </section>
+
+    <!-- 1. VITRINA DE DOCUMENTOS PRIMARIOS COMENTADOS -->
+    <section id="documentos" class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-9 shadow-editorial reveal space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="badge-archivo">Vitrina de Pergaminos · Español Antiguo ↔ Español Actual</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Documentos Primarios Comentados (1540–1877)</h2>
+          <p class="text-xs sm:text-sm text-tinta-600 mt-1">Alterna entre el texto fiel de época y la explicación en lenguaje actual.</p>
+        </div>
+        <div class="inline-flex rounded-xl p-1 bg-pergamino-200 border border-pergamino-300 self-start md:self-auto">
+          <button id="doc-mode-orig" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cafetal-700 text-pergamino-50 transition-colors">Texto de Época</button>
+          <button id="doc-mode-mod" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-tinta-800 transition-colors">Explicación Actual</button>
+        </div>
+      </div>
+
+      <div id="docs-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Renderizado desde ANSERMA_PATRIMONIO.documents -->
+      </div>
+    </section>
+
+    <!-- 2. RAÍCES, MIGRACIONES Y APELLIDOS DE ANSERMA -->
+    <section id="raices-apellidos" class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-9 shadow-editorial reveal space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="badge-complemento">Identidad y Genealogía Regional</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Las Cinco Raíces y Apellidos de Anserma</h2>
+          <p class="text-xs sm:text-sm text-tinta-600 mt-1 max-w-2xl">
+            Busca un apellido o explora las cinco vertientes humanas que dieron vida a Anserma: indígena Umbra, española colonial, afrodescendiente minera, sajona/europea y colona antioqueña-caucana.
+          </p>
+        </div>
+        <input id="surname-search" type="text" placeholder="Buscar apellido (ej. Orozco, Eastman, Tabuyo, Castro)..." class="w-full lg:w-80 px-4 py-2 rounded-xl text-xs sm:text-sm bg-pergamino-100 border border-pergamino-300 text-tinta-900 focus:outline-none focus:border-cafetal-600">
+      </div>
+
+      <div id="roots-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Renderizado desde ANSERMA_PATRIMONIO.roots -->
+      </div>
+    </section>
+
+    <!-- 3. RUTA PATRIMONIAL CAMINABLE CON GOOGLE MAPS -->
+    <section id="ruta-caminable" class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-9 shadow-editorial reveal space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="badge-cartilla">Guía de Recorrido Real · 8 Paradas Históricas</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Ruta Patrimonial Caminable de Anserma</h2>
+          <p class="text-xs sm:text-sm text-tinta-600 mt-1 max-w-2xl">
+            Recorre a pie la Cuchilla de Todos los Santos (del Mirador de Cristo Rey al Parque Arango Zea y Tabuyo) abriendo cada parada directamente en Google Maps.
+          </p>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Parque+Arango+Zea,+Anserma,+Caldas,+Colombia&amp;destination=Iglesia+Nuestra+Se%C3%B1ora+del+Carmen,+Anserma,+Caldas,+Colombia&amp;waypoints=Parque+Jorge+Robledo,+Anserma,+Caldas,+Colombia|Parroquia+Santa+B%C3%A1rbara,+Anserma,+Caldas,+Colombia|Plaza+de+Mercado,+Anserma,+Caldas,+Colombia&amp;travelmode=walking" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-oro-500 hover:bg-oro-600 text-tinta-900 text-xs font-bold shadow-sm transition-colors self-start md:self-auto">
+          <span>Abrir ruta urbana en Google Maps</span>
+          <span>&#8599;</span>
+        </a>
+      </div>
+
+      <div id="walking-route-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Renderizado desde ANSERMA_PATRIMONIO.walkingRoute -->
+      </div>
+    </section>
+
+    <!-- 4. RINCÓN DE TRADICIÓN ORAL, LEYENDAS Y HIMNO -->
+    <section id="tradicion-oral" class="grid grid-cols-1 lg:grid-cols-12 gap-7 reveal">
+      <div class="lg:col-span-5 rounded-3xl callout-cartilla border border-oro-300 p-6 sm:p-8 space-y-4">
+        <span class="badge-cartilla">Símbolo Musical · Arturo Restrepo González</span>
+        <h2 class="font-serif text-2xl font-bold text-tinta-900">Himno de Anserma</h2>
+        <div class="space-y-3 text-sm text-tinta-800 font-serif italic leading-relaxed border-l-2 border-oro-500 pl-4">
+          <p><strong class="not-italic font-sans text-xs uppercase text-oro-800 block mb-0.5">Coro</strong>
+            Por el Valle corre el río / y llorando van sus aguas / porque ha dejado allá lejos / la hermosa ciudad hidalga.</p>
+          <p><strong class="not-italic font-sans text-xs uppercase text-oro-800 block mb-0.5">Estrofa I</strong>
+            Aquí Ocuzca el gran guerrero / murió en épocas lejanas / defendiendo su bandera / y la tierra de su raza.</p>
+          <p><strong class="not-italic font-sans text-xs uppercase text-oro-800 block mb-0.5">Estrofa II</strong>
+            Salve tierra soberana / de historia limpia y fecunda / donde el trabajo y el café / forjan la paz de tu cuna.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-pergamino-50 border border-oro-200 text-xs text-tinta-700 leading-relaxed">
+          <strong class="text-tinta-900">Cultura de cafés, tango y teatro:</strong> Desde la visita de Emilio Murillo (1913) y el paso del féretro de Carlos Gardel (1935) hasta los cafés tangueros (<em>Café Imperial</em>), el movimiento <em>La Reja en el Aire</em>, el poeta <em>Herman Lema Atehortúa</em> y el <em>Teatro Experimental de Anserma (TEAN)</em>, el arte ha sido el alma de la cuchilla.
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="badge-complemento">Antología Oral de las 5 Cartillas</span>
+          <h2 class="font-serif text-2xl font-bold text-tinta-900 mt-2">Leyendas y Relatos de Anserma</h2>
+        </div>
+        <div id="legends-tabs" class="flex flex-wrap gap-2"></div>
+        <div id="legend-stage" class="p-6 rounded-2xl bg-pergamino-100 border border-oro-300 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. DESAFÍO PEDAGÓGICO «CÁTEDRA DE ANSERMA» (QUIZ POR GRADOS) -->
+    <section id="desafio-catedra" class="rounded-3xl bg-pergamino-50 border-2 border-cafetal-300 p-6 sm:p-9 shadow-editorial reveal space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="badge-cartilla">Homenaje Escolar · Grados 6.º a 11.º</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Desafío Pedagógico «Cátedra de Anserma»</h2>
+          <p class="text-xs sm:text-sm text-tinta-600 mt-1">Pon a prueba tu memoria histórica por grado escolar o con el reto completo de 15 preguntas.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="quiz-grade-filters">
+          <button type="button" data-qgrade="all" class="tab-btn active px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Todos (15)</button>
+          <button type="button" data-qgrade="Grado 6.º" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">6.º Umbra</button>
+          <button type="button" data-qgrade="Grado 7.º" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">7.º Conquista</button>
+          <button type="button" data-qgrade="Grado 8.º" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">8.º Colonia</button>
+          <button type="button" data-qgrade="Grado 9.º" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">9.º Siglo XIX</button>
+          <button type="button" data-qgrade="Grados 10.º–11.º" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">10.º–11.º XX–XXI</button>
+        </div>
+      </div>
+
+      <div id="quiz-box" class="p-6 sm:p-8 rounded-2xl bg-pergamino-100 border border-pergamino-300 space-y-5">
+        <!-- Renderizado por JS -->
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data-historia.js"></script>
+  <script src="assets/js/data-patrimonio.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const P = window.ANSERMA_PATRIMONIO;
+      if (!P) return;
+
+      // 1. Vitrina de Documentos Primarios
+      let docMode = 'original';
+      const docsGrid = document.getElementById('docs-grid');
+      const btnOrig = document.getElementById('doc-mode-orig');
+      const btnMod = document.getElementById('doc-mode-mod');
+
+      function renderDocs() {
+        btnOrig.classList.toggle('bg-cafetal-700', docMode === 'original');
+        btnOrig.classList.toggle('text-pergamino-50', docMode === 'original');
+        btnOrig.classList.toggle('text-tinta-800', docMode !== 'original');
+        btnMod.classList.toggle('bg-cafetal-700', docMode === 'modern');
+        btnMod.classList.toggle('text-pergamino-50', docMode === 'modern');
+        btnMod.classList.toggle('text-tinta-800', docMode !== 'modern');
+
+        docsGrid.innerHTML = P.documents.map((d) => `
+          <article class="p-5 sm:p-6 rounded-2xl bg-pergamino-100 border border-oro-300 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold text-arcilla-700">${d.year}</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-oro-100 text-oro-900 border border-oro-300">${docMode === 'original' ? 'Texto de época' : 'Español actual'}</span>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-tinta-900">${d.title}</h3>
+              <div class="text-xs font-semibold text-cafetal-700">${d.author}</div>
+              <blockquote class="p-3.5 rounded-xl bg-pergamino-50 border-l-4 border-oro-500 text-xs sm:text-sm text-tinta-800 leading-relaxed ${docMode === 'original' ? 'font-serif italic' : ''}">
+                ${docMode === 'original' ? d.original : d.modern}
+              </blockquote>
+            </div>
+            <div class="pt-2.5 border-t border-pergamino-200 text-[11px] text-tinta-600 space-y-1">
+              <div><strong class="text-tinta-800">Aporte:</strong> ${d.note}</div>
+              <div class="font-mono text-[10px] text-tinta-500">${d.archive}</div>
+            </div>
+          </article>
+        `).join('');
+      }
+      btnOrig.addEventListener('click', () => { docMode = 'original'; renderDocs(); });
+      btnMod.addEventListener('click', () => { docMode = 'modern'; renderDocs(); });
+      renderDocs();
+
+      // 2. Raíces y Apellidos
+      const rootsGrid = document.getElementById('roots-grid');
+      const surSearch = document.getElementById('surname-search');
+
+      function renderRoots() {
+        const q = (surSearch.value || '').trim().toLowerCase();
+        const items = P.roots.filter((r) => !q || `${r.name} ${r.summary} ${r.legacy} ${r.surnames.join(' ')}`.toLowerCase().includes(q));
+        rootsGrid.innerHTML = items.map((r) => `
+          <article class="p-5 rounded-2xl bg-pergamino-100 border border-pergamino-300 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <span class="font-mono text-[10.5px] font-bold uppercase text-cafetal-700">${r.era}</span>
+              <h3 class="font-serif text-lg font-bold text-tinta-900">${r.name}</h3>
+              <p class="text-xs text-tinta-700 leading-relaxed">${r.summary}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${r.surnames.map((s) => {
+                  const hit = q && s.toLowerCase().includes(q);
+                  return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${hit ? 'bg-oro-400 text-tinta-900 border-oro-600' : 'bg-pergamino-50 text-tinta-800 border-pergamino-300'}">${s}</span>`;
+                }).join('')}
+              </div>
+            </div>
+            <p class="text-[11px] text-tinta-600 pt-2.5 border-t border-pergamino-200"><strong class="text-tinta-800">Legado:</strong> ${r.legacy}</p>
+          </article>
+        `).join('') || `<div class="col-span-full text-center py-8 text-sm text-tinta-500">No se encontró «${q}» en los registros destacados de apellidos.</div>`;
+      }
+      surSearch.addEventListener('input', renderRoots);
+      renderRoots();
+
+      // 3. Ruta Patrimonial Caminable
+      const routeGrid = document.getElementById('walking-route-grid');
+      routeGrid.innerHTML = P.walkingRoute.map((stop) => {
+        const query = stop.mapsQuery || `${stop.lat},${stop.lng}`;
+        const gmaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        return `
+          <article class="p-4 rounded-2xl bg-pergamino-100 border border-pergamino-300 flex flex-col justify-between gap-3 card-editorial">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-7 h-7 rounded-xl bg-cafetal-700 text-pergamino-50 font-mono text-xs font-bold flex items-center justify-center">0${stop.order}</span>
+                <span class="font-mono text-[10px] text-tinta-500">${stop.alt}</span>
+              </div>
+              <h3 class="font-serif font-bold text-base text-tinta-900 leading-snug pt-1">${stop.name}</h3>
+              <div class="font-mono text-[10px] font-semibold text-oro-800">${stop.era}</div>
+              <p class="text-xs text-tinta-700 leading-relaxed">${stop.summary}</p>
+            </div>
+            <div class="pt-2.5 border-t border-pergamino-200 flex items-center justify-between gap-2">
+              <span class="font-mono text-[9.5px] text-tinta-500">${stop.lat.toFixed(4)}° N</span>
+              <a href="${gmaps}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-oro-500 hover:bg-oro-600 text-tinta-900 text-[11px] font-bold transition-colors">Google Maps &#8599;</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // 4. Leyendas y Relatos
+      let activeLeg = 0;
+      const legTabs = document.getElementById('legends-tabs');
+      const legStage = document.getElementById('legend-stage');
+
+      function renderLegends() {
+        const l = P.legends[activeLeg];
+        legTabs.innerHTML = P.legends.map((item, i) => `
+          <button type="button" data-li="${i}" class="tab-btn ${i === activeLeg ? 'active' : ''} px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">${item.title}</button>
+        `).join('');
+        legStage.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="badge-cartilla">${l.era}</span>
+            <span class="font-mono text-[11px] text-tinta-500">${l.author}</span>
+          </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-tinta-900 italic">${l.title}</h3>
+          <p class="dropcap text-sm sm:text-base text-tinta-800 leading-relaxed">${l.text}</p>
+        `;
+        legTabs.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => {
+            activeLeg = parseInt(b.getAttribute('data-li'), 10);
+            renderLegends();
+          });
+        });
+      }
+      renderLegends();
+
+      // 5. Desafío Pedagógico «Cátedra de Anserma»
+      let quizGrade = 'all';
+      let qPool = [...P.quiz];
+      let qIdx = 0;
+      let score = 0;
+      let answered = false;
+
+      const quizBox = document.getElementById('quiz-box');
+      const qBtns = document.querySelectorAll('#quiz-grade-filters button');
+
+      function startQuiz(grade) {
+        quizGrade = grade;
+        qPool = grade === 'all' ? [...P.quiz] : P.quiz.filter((x) => x.grade === grade);
+        qIdx = 0;
+        score = 0;
+        answered = false;
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        if (qIdx >= qPool.length) {
+          const pct = Math.round((score / qPool.length) * 100);
+          const title = pct >= 85 ? '🏆 Guardián Mayor de la Memoria de Anserma' : pct >= 60 ? '📜 Cronista de la Cuchilla de Umbra' : '🌱 Explorador en Camino';
+          quizBox.innerHTML = `
+            <div class="text-center py-4 space-y-4">
+              <span class="badge-complemento">Resultado del Desafío</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-tinta-900">${title}</h3>
+              <div class="font-mono text-4xl font-extrabold text-cafetal-700">${score} / ${qPool.length} <span class="text-base text-tinta-500">(${pct}%)</span></div>
+              <p class="text-sm text-tinta-700 max-w-lg mx-auto">
+                En homenaje a las cinco cartillas del <strong>Lic. Luis Gabriel Montoya Montoya</strong>. Puedes repetir el reto o explorar otro grado escolar arriba.
+              </p>
+              <button id="quiz-retry" type="button" class="px-5 py-2.5 rounded-xl bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 text-xs font-bold transition-colors">Jugar de nuevo</button>
+            </div>
+          `;
+          document.getElementById('quiz-retry').addEventListener('click', () => startQuiz(quizGrade));
+          return;
+        }
+
+        const item = qPool[qIdx];
+        const progress = Math.round(((qIdx) / qPool.length) * 100);
+        quizBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="badge-cartilla">${item.grade}</span>
+            <span class="font-mono font-bold text-tinta-600">Pregunta ${qIdx + 1} de ${qPool.length} · Aciertos: ${score}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-pergamino-200 overflow-hidden">
+            <div class="h-full bg-cafetal-600 transition-all" style="width:${progress}%"></div>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-tinta-900">${item.q}</h3>
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${item.options.map((opt, oi) => `
+              <button type="button" data-oi="${oi}" class="text-left p-4 rounded-xl bg-pergamino-50 hover:bg-oro-50 border border-pergamino-300 hover:border-oro-400 text-xs sm:text-sm font-semibold text-tinta-900 transition-all">
+                <span class="font-mono text-oro-700 mr-2">${String.fromCharCode(65 + oi)}.</span>${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-xl border text-xs sm:text-sm leading-relaxed"></div>
+        `;
+
+        answered = false;
+        const optBtns = quizBox.querySelectorAll('#quiz-options button');
+        const fb = document.getElementById('quiz-feedback');
+
+        optBtns.forEach((b) => {
+          b.addEventListener('click', () => {
+            if (answered) return;
+            answered = true;
+            const chosen = parseInt(b.getAttribute('data-oi'), 10);
+            const ok = chosen === item.answer;
+            if (ok) score++;
+
+            optBtns.forEach((x, xi) => {
+              x.disabled = true;
+              if (xi === item.answer) {
+                x.classList.add('bg-cafetal-100', 'border-cafetal-600');
+              } else if (xi === chosen && !ok) {
+                x.classList.add('bg-arcilla-100', 'border-arcilla-600');
+              }
+            });
+
+            fb.className = `p-4 rounded-xl border text-xs sm:text-sm leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+              ok ? 'bg-cafetal-50 border-cafetal-300 text-tinta-800' : 'bg-arcilla-50 border-arcilla-300 text-tinta-800'
+            }`;
+            fb.innerHTML = `
+              <div><strong>${ok ? '✅ ¡Correcto!' : '💡 Para recordar:'}</strong> ${item.explain}</div>
+              <button id="quiz-next" type="button" class="shrink-0 px-4 py-2 rounded-xl bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 text-xs font-bold">${qIdx + 1 < qPool.length ? 'Siguiente &rarr;' : 'Ver resultado'}</button>
+            `;
+            fb.classList.remove('hidden');
+            document.getElementById('quiz-next').addEventListener('click', () => {
+              qIdx++;
+              renderQuiz();
+            });
+          });
+        });
+      }
+
+      qBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          qBtns.forEach((x) => x.classList.toggle('active', x === b));
+          startQuiz(b.getAttribute('data-qgrade'));
+        });
+      });
+      startQuiz('all');
+    });
+  </script>
+</body>
+</html>

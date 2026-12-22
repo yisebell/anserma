@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Copias raíz de las cartillas (ya incluidas en sitio-web/assets/descargas/)
+/Cartilla *.pdf

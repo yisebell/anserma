@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>III. Anserma Colonial y el Traslado de 1722 (1550–1810) — Anserma Histórica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='20' fill='%23fff'/%3E%3Crect y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='12' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='24' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='36' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='48' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body data-page="colonia" class="font-sans text-tinta-800 antialiased">
+  <div id="site-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+    <!-- CABECERA -->
+    <section class="rounded-3xl bg-gradient-to-br from-oro-50 via-pergamino-50 to-arcilla-50 border border-oro-300/80 p-7 sm:p-11 shadow-editorial">
+      <div class="max-w-4xl space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-cartilla">Capítulo III · Basado en Cartilla 3 (Grado 8.º)</span>
+          <span class="badge-complemento">+ Memoria Afrodescendiente Minera y Visitas Coloniales</span>
+          <a href="assets/descargas/cartilla-3-historia-anserma-grado-8.pdf" download class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 transition-colors">⬇ Descargar Cartilla 3 (PDF · 6.3 MB)</a>
+        </div>
+        <div class="font-mono text-xs text-oro-800 font-semibold tracking-wider uppercase">1550 — 1810 · Gobernación de Popayán y Nuevo Reino de Granada</div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-extrabold text-tinta-900 leading-tight">
+          Anserma Colonial: <span class="text-oro-700">Oro, Esclavitud, Resguardos</span> y el Gran Desdoblamiento
+        </h1>
+        <p class="text-base sm:text-lg text-tinta-700 leading-relaxed">
+          Durante más de dos siglos y medio, Anserma pasó de ser <strong>la ciudad más rica en oro de toda la Gobernación de Popayán</strong> —con Casa de Fundición, Convento Franciscano y más de mil personas africanas esclavizadas— a sobrevivir como una humilde aldea mestiza e indígena tras el <strong>traslado del cabildo a Ansermanuevo en 1722</strong>. Su resistencia silenciosa en la cuchilla le permitió jamás desaparecer.
+        </p>
+      </div>
+    </section>
+
+    <!-- GRÁFICO INTERACTIVO SVG: COLAPSO DEMOGRÁFICO INDÍGENA Y CENSO DE 1793 -->
+    <section class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-9 shadow-editorial reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="badge-archivo">Visualización Histórica · Visitas y Censos Coloniales</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">El desplome demográfico colonial (1539–1793)</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-tinta-600 max-w-md">
+          Haz clic en cada hito de la curva para conocer las cifras registradas por los oidores Tomás López Medel (1559), Guillén Chaparro (1583), Lesmes de Espinosa (1627) y el censo de 1793.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <svg id="colonial-chart-svg" viewBox="0 0 640 310" class="w-full h-auto rounded-2xl bg-pergamino-100/70 border border-pergamino-300" role="group" aria-label="Gráfico del colapso poblacional en Anserma entre 1539 y 1793">
+            <!-- Cuadrícula horizontal -->
+            <g stroke="#D4B98C" stroke-width="1" stroke-dasharray="4 4" opacity="0.55">
+              <line x1="70" y1="45" x2="600" y2="45"/>
+              <line x1="70" y1="100" x2="600" y2="100"/>
+              <line x1="70" y1="155" x2="600" y2="155"/>
+              <line x1="70" y1="210" x2="600" y2="210"/>
+              <line x1="70" y1="255" x2="600" y2="255"/>
+            </g>
+            <!-- Etiquetas eje Y -->
+            <g font-family="JetBrains Mono, monospace" font-size="10" fill="#5C4230" text-anchor="end">
+              <text x="60" y="49">40.000</text>
+              <text x="60" y="104">30.000</text>
+              <text x="60" y="159">20.000</text>
+              <text x="60" y="214">10.000</text>
+              <text x="60" y="259">0</text>
+            </g>
+            <!-- Área bajo la curva -->
+            <defs>
+              <linearGradient id="dropArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#A53F28" stop-opacity="0.38"/>
+                <stop offset="100%" stop-color="#A53F28" stop-opacity="0.03"/>
+              </linearGradient>
+            </defs>
+            <path d="M 95 45 L 220 221 L 340 222 L 455 242 L 575 252 L 575 255 L 95 255 Z" fill="url(#dropArea)"/>
+            <path d="M 95 45 L 220 221 L 340 222 L 455 242 L 575 252" fill="none" stroke="#A53F28" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Puntos interactivos y accesibles -->
+            <g class="map-hotspot active" data-demo="1539" role="button" tabindex="0" aria-label="1539: más de 40.000 habitantes" transform="translate(95, 45)">
+              <circle r="13" fill="#C88D22" fill-opacity="0.25" class="svg-pulse-ring"/>
+              <g class="hotspot-dot"><circle r="7.5" fill="#C88D22" stroke="#FAF5EB" stroke-width="2.2"/></g>
+              <text x="14" y="4" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#22160F">1539 · >40.000</text>
+            </g>
+            <g class="map-hotspot" data-demo="1559" role="button" tabindex="0" aria-label="1559: 6.391 habitantes" transform="translate(220, 221)">
+              <g class="hotspot-dot"><circle r="7.5" fill="#A53F28" stroke="#FAF5EB" stroke-width="2.2"/></g>
+              <text x="26" y="-14" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#22160F">1559 · 6.391</text>
+            </g>
+            <g class="map-hotspot" data-demo="1583" role="button" tabindex="0" aria-label="1583: 6.195 habitantes" transform="translate(340, 222)">
+              <g class="hotspot-dot"><circle r="7.5" fill="#863220" stroke="#FAF5EB" stroke-width="2.2"/></g>
+              <text x="0" y="-15" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#22160F">1583 · 6.195</text>
+            </g>
+            <g class="map-hotspot" data-demo="1627" role="button" tabindex="0" aria-label="1627: 2.411 habitantes" transform="translate(455, 242)">
+              <g class="hotspot-dot"><circle r="7.5" fill="#1B6348" stroke="#FAF5EB" stroke-width="2.2"/></g>
+              <text x="0" y="-15" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#22160F">1627 · 2.411</text>
+            </g>
+            <g class="map-hotspot" data-demo="1793" role="button" tabindex="0" aria-label="1793: 414 adultos" transform="translate(575, 252)">
+              <g class="hotspot-dot"><circle r="7.5" fill="#4A7589" stroke="#FAF5EB" stroke-width="2.2"/></g>
+              <text x="-8" y="-16" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#22160F">1793 · 414</text>
+            </g>
+
+            <!-- Eje X años -->
+            <g font-family="JetBrains Mono, monospace" font-size="10" fill="#5C4230" text-anchor="middle">
+              <text x="95" y="280">1539</text>
+              <text x="220" y="280">1559</text>
+              <text x="340" y="280">1583</text>
+              <text x="455" y="280">1627</text>
+              <text x="575" y="280">1793</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <div id="demo-detail" class="p-5 rounded-2xl bg-arcilla-50/80 border border-arcilla-200 space-y-2">
+            <span class="font-mono text-xs font-bold text-arcilla-700">1539 · LLEGADA DE ROBLEDO</span>
+            <h3 class="font-serif text-xl font-bold text-tinta-900">Más de 40.000 habitantes</h3>
+            <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+              Las 14 parcialidades de la provincia de Humbra/Anserma conformaban una densa sociedad agrícola, salinera y orfebre. En apenas veinte años, la guerra, las epidemias de viruela y el trabajo minero arrasarían más del 80% de la población.
+            </p>
+          </div>
+
+          <!-- Composición exacta del Censo de 1793 -->
+          <div class="p-4 rounded-2xl bg-pergamino-100 border border-pergamino-300 space-y-2.5">
+            <div class="text-xs font-mono font-bold uppercase text-tinta-700">Radiografía del Censo de 1793 (414 adultos)</div>
+            <div class="h-3.5 w-full rounded-full overflow-hidden flex">
+              <div style="width:79.7%" class="bg-cafetal-600" title="330 indios libres y mestizos"></div>
+              <div style="width:13.5%" class="bg-oro-500" title="56 indios encomendados"></div>
+              <div style="width:6.5%" class="bg-arcilla-600" title="27 esclavos negros"></div>
+              <div style="width:0.3%" class="bg-tinta-900" title="1 sacerdote"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] text-tinta-700">
+              <span><strong class="text-cafetal-800">330</strong> indios libres</span>
+              <span><strong class="text-oro-800">56</strong> encomendados</span>
+              <span><strong class="text-arcilla-700">27</strong> esclavos afro</span>
+              <span><strong class="text-tinta-900">1</strong> cura · <strong>0</strong> blancos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARADOR INTERACTIVO DE LOS 3 CRONISTAS COLONIALES (SIGLO XVI) -->
+    <section class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-9 shadow-sm reveal" data-tabs>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="badge-cartilla">Testigos Presenciales del Siglo XVI · Cartilla 3</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">¿Cómo era Anserma entre 1574 y 1585?</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-tab-target="velasco" class="tab-btn active px-4 py-2 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">López de Velasco (1574)</button>
+          <button type="button" data-tab-target="escobar" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Fray G. de Escobar (1582)</button>
+          <button type="button" data-tab-target="chaparro" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Guillén Chaparro (1583)</button>
+        </div>
+      </div>
+
+      <div data-tab-panel="velasco" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-3 text-sm sm:text-base text-tinta-700 leading-relaxed">
+          <h3 class="font-serif text-xl font-bold text-tinta-900">Juan López de Velasco — «Libro de la Descripción de las Indias» (1574–1575)</h3>
+          <p>
+            Describe a <strong>«Enserma»</strong> asentada en la ladera de una loma llamada <strong>Umbra</strong>, entre dos ríos (Risaralda y Cauya), en un sitio tan empinado <em>«donde no se puede correr un caballo»</em>. Cuenta 30 vecinos españoles (18 encomenderos), iglesia parroquial, monasterio franciscano, clima más frío que cálido y <strong>«infinitos rayos»</strong>.
+          </p>
+          <p>
+            Destaca su inmensa riqueza aurífera trabajada por <strong>más de mil esclavos negros</strong>, abastecida subiendo mercancías desde Cali por el río Cauca hasta siete leguas de distancia (zona de La Virginia), mientras los indígenas rebeldes <em>Syma</em> y <em>Chancos</em> asaltaban los caminos.
+          </p>
+        </div>
+        <div class="lg:col-span-5 p-5 rounded-2xl bg-oro-50 border border-oro-200">
+          <div class="text-xs font-mono font-bold uppercase text-oro-800 mb-2">Pueblos de indios registrados (1574)</div>
+          <ul class="grid grid-cols-2 gap-1.5 text-xs text-tinta-800">
+            <li>• Supía Alta y Baja</li>
+            <li>• Upiramá (Opirama)</li>
+            <li>• Aconchare (Concharí)</li>
+            <li>• Yrra (Irra)</li>
+            <li>• Tabuya (San Pedro)</li>
+            <li>• Guática</li>
+            <li>• Guarma (Belén/Risaralda)</li>
+            <li>• Apía Alta y Baja</li>
+            <li>• Zupinga / Cupinga</li>
+            <li>• Chátapa (Chápata)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div data-tab-panel="escobar" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-3 text-sm sm:text-base text-tinta-700 leading-relaxed">
+          <h3 class="font-serif text-xl font-bold text-tinta-900">Fray Gerónimo de Escobar — «Relación de la Gobernación de Popayán» (c. 1582)</h3>
+          <p>
+            El fraile agustino la declara sin rodeos <strong>«el más rico pueblo de toda esta provincia de Popayán»</strong>. Sin embargo, alerta con estupor sobre el colapso indígena: menos de 800 tributarios sobrevivientes. En cambio, 24 vecinos españoles poseen <strong>más de 1.000 esclavos negros</strong> que extraen cerca de <strong>70.000 pesos de oro al año</strong>.
+          </p>
+          <p>
+            Pinta una ciudad febril de mercaderes y recuas que llegan por el oro, azotada por tempestades eléctricas que matan hombres, con 3 frailes en el Convento de San Francisco y tantos pleitos judiciales por minas y tierras que el único escribano —<em>Pedro Gerónimo</em>— no daba abasto.
+          </p>
+        </div>
+        <div class="lg:col-span-4 p-5 rounded-2xl bg-arcilla-50 border border-arcilla-200 text-center space-y-2">
+          <div class="font-mono text-3xl font-extrabold text-arcilla-700">70.000</div>
+          <div class="text-xs font-bold uppercase text-tinta-800">Pesos de oro al año</div>
+          <p class="text-xs text-tinta-600">Producción anual durante el auge aurífero (1559–1589), cuando Anserma contó con su propia <strong>Casa de Fundición</strong>.</p>
+        </div>
+      </div>
+
+      <div data-tab-panel="chaparro" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-3 text-sm sm:text-base text-tinta-700 leading-relaxed">
+          <h3 class="font-serif text-xl font-bold text-tinta-900">Oidor Francisco Guillén Chaparro — Memoria Oficial (1583–1585)</h3>
+          <p>
+            Confirma la traza inconfundible que aún distingue a Anserma: un poblado largo asentado sobre el filo de una gran loma con <strong>una sola calle principal</strong> (la futura Calle Real), rodeada de rancherías de guadua alrededor de la iglesia mayor (probable entorno del actual Parque Jorge Robledo).
+          </p>
+          <p>
+            Anota que los habitantes beben de los <strong>chorros y fuentes laterales de la cuchilla</strong> (los mismos chorros de las calles 7, 8, 9 y 11 que abastecerían al pueblo hasta el siglo XX), cuenta 11 encomenderos, unos 35–40 españoles en las minas y reitera la furia mortal de los serenos, lluvias y rayos.
+          </p>
+        </div>
+        <div class="lg:col-span-4 p-5 rounded-2xl bg-cafetal-50 border border-cafetal-200 space-y-2">
+          <div class="text-xs font-mono font-bold uppercase text-cafetal-800">Traza eterna de la ciudad</div>
+          <p class="text-xs text-tinta-700 leading-relaxed">
+            Desde 1583 hasta hoy, la columna vertebral de Anserma sigue siendo esa misma <strong>calle larga norte-sur sobre la cuchilla</strong>, flanqueada por el río Cupinga (Risaralda) al occidente y la quebrada Cauya al oriente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSPECTIVA AMPLIADA: LA RAÍZ AFRODESCENDIENTE Y EL DISTRITO MINERO -->
+    <section class="rounded-3xl callout-archivo border border-arcilla-300 p-6 sm:p-9 shadow-sm reveal space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="badge-archivo">Perspectiva Ampliada · Historia Afrodescendiente y Minería Colonial</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Más de mil rostros africanos en el oro de Anserma, Quiebralomo, Supía y Marmato</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-tinta-700 leading-relaxed">
+          <p>
+            Cuando el desplome demográfico indígena redujo drásticamente los tributarios hacia mediados del siglo XVI, la economía aurífera de la Provincia de Anserma se sostuvo sobre los hombros de <strong>hombres y mujeres africanos esclavizados</strong>, desembarcados en Cartagena de Indias y conducidos a pie hasta el Cauca Medio. Aunque en <strong>1562</strong> el Cabildo de Anserma protestó inicialmente por su alto costo de compra y manutención, entre 1570 y 1660 llegaron grandes cuadrillas de naciones <em>Mina, Congo, Angola, Carabalí y Popó</em>.
+          </p>
+          <p>
+            La <strong>Ley de raciones de 1579</strong> (recogida en la Cartilla 3) revela la dureza de su cotidianidad: trabajaban con <em>barretón de madera con hoja de hierro, almocafre y batea</em> a cambio de dos litros de maíz, una libra mensual de sal y dos mantas de algodón al año. Al agotarse gradualmente los aluviones alrededor de Anserma en el siglo XVII, las grandes cuadrillas se concentraron en el triángulo minero vecino de <strong>San Sebastián de Quiebralomo, la Vega de Supía y el cerro de Marmato</strong> —todo entonces jurisdicción de la Provincia de Anserma—.
+          </p>
+          <p>
+            Pero su historia no fue solo de sufrimiento, sino también de <strong>resistencia, cimarronaje, automanumisión y mestizaje</strong>: en Quiebralomo, Supía (veredas como El Guamal) y Marmato (El Llano) florecieron comunidades de <em>negros libres, mulatos y mazamorreros</em> que nutrieron los lazos humanos de todo el occidente caldense y dejaron su huella incluso en el censo de 1793 de Anserma Viejo y en personajes cotidianos como la criada negra <strong>Eulalia</strong> del relato ansermeño de 1900.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-5 rounded-2xl bg-pergamino-50 border border-oro-300 space-y-2.5">
+            <span class="badge-cartilla">Joyas Documentales de la Cartilla 3</span>
+            <h3 class="font-serif text-lg font-bold text-tinta-900">El linaje del Inca Atahualpa en Anserma (1572)</h3>
+            <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+              Un hallazgo genealógico fascinante: en <strong>1572</strong> nació en Anserma <strong>Melchor Henao Rengifo</strong>, hijo del español Vicente Henao Tamayo y de <strong>María Rengifo Sandoval</strong>, mujer mestiza ansermeña que era <strong>tataranieta del emperador inca Atahualpa</strong>. Prueba viviente de los lazos humanos entre el Perú, Popayán y nuestra cuchilla.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-pergamino-50 border border-cafetal-300 space-y-2.5">
+            <span class="badge-complemento">Resguardos y Visitas · 1559 vs. 1627</span>
+            <h3 class="font-serif text-lg font-bold text-tinta-900">El Resguardo de Tabuya (6 de marzo de 1627)</h3>
+            <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+              Mientras <strong>Tomás López Medel (1559)</strong> tasó tributos sin titular tierras, el oidor <strong>Lesmes de Espinosa y Saravia (1627)</strong> —llegado a lomo de indio desde Ibagué— congregó a los sobrevivientes de Chátapa, Usma y Tusa fundando el <strong>Resguardo de Nuestra Señora de la Concepción de Tabuya</strong> (vereda San Pedro, 166 indios útiles, cacique Bartolo Tabarquino), paralelo a los resguardos de La Montaña, Supía y Cañamomo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EL GRAN DESDOBLAMIENTO (1722–1723): ANSERMA VIEJO VS ANSERMANUEVO -->
+    <section class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-9 shadow-editorial reveal space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="badge-cartilla">El Episodio Más Singular del Siglo XVIII</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">1722–1723: El Traslado a Ansermanuevo y la Tenacidad de Anserma Viejo</h2>
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base text-tinta-700 leading-relaxed">
+        El agotamiento minero, la larga Guerra de los Pijaos (que en 1690–1691 ya había forzado el traslado de San Jorge de Cartago hacia el río de La Vieja), las incursiones desde el Chocó (repelidas en 1601 gracias a los guerreros de Guática, Quinchía y Tabuya) y las epidemias de 1592 y 1620 llevaron a las élites locales a solicitar permiso para mudar la ciudad hacia las sabanas ganaderas del norte del Valle del Cauca. En <strong>1722–1723</strong> ocurrió un desdoblamiento único en la historia de Colombia:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-oro-50/80 border border-oro-300 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold text-tinta-900">Anserma Viejo (Caldas)</h3>
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-oro-200 text-oro-900">Asiento de 1539</span>
+          </div>
+          <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+            Aunque perdió el título formal de «Ciudad», sus archivos, campanas y hasta puertas y ventanas que los ricos se llevaron a lomo de mula, <strong>Anserma jamás se despobló</strong>. Mestizos, campesinos humildes e indígenas que bajaron de Tabuyo mantuvieron viva la loma, la parroquia (cuyo libro más antiguo data del <strong>17 de octubre de 1717</strong>, firmado por el Pbro. Pedro Fernández de Piedrahita) y su devoción a <strong>Santa Bárbara (1750)</strong> contra las tormentas eléctricas.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-niebla-50 border border-niebla-300 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold text-tinta-900">Ansermanuevo (Valle del Cauca)</h3>
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-niebla-200 text-niebla-900">Traslado 1722</span>
+          </div>
+          <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+            Recibió institucionalmente el cabildo, el rollo o picota, las familias pudientes y el título de <em>Santa Ana de los Caballeros</em> junto al río Catarina y el norte vallecaucano. Los documentos del <strong>AGN (Bogotá)</strong> y el <strong>Archivo Histórico de Popayán</strong> atestiguan este proceso de traslación jurídica que generó una hermandad histórica (y un debate centenario saldado en 1938–1939 a favor de la continuidad de Anserma, Caldas).
+          </p>
+        </div>
+      </div>
+
+      <!-- Fe, convento y precisión histórica -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        <div class="p-4 rounded-2xl bg-pergamino-100 border border-pergamino-300 text-xs sm:text-sm text-tinta-700">
+          <strong class="text-tinta-900">Convento Franciscano de San Luis (1572–1777):</strong> Fundado por Fray Esteban de Asencio (probable sitio en vereda San Pedro/Tabuyo), sostuvo 202 años de presencia doctrinera hasta su extinción ordenada por el Virrey Manuel Antonio Flórez el 24 de septiembre de 1777.
+        </div>
+        <div class="p-4 rounded-2xl bg-pergamino-100 border border-pergamino-300 text-xs sm:text-sm text-tinta-700">
+          <strong class="text-tinta-900">Nota de rigor histórico (Custodia de 1676):</strong> La tradición local recuerda una espléndida custodia de plata dorada con 12 piedras preciosas donada en 1676 por la Corona en gratitud por el oro remitido; conviene anotar que para 1676 ya reinaba en España <em>Carlos II</em> (Felipe IV había fallecido en 1665).
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA COMPARATIVA: DIBUJOS ORIGINALES DE CARTILLA 3 VS. RECREACIÓN MODERNA -->
+    <section id="ilustraciones-cartilla" data-cartilla-gallery="colonia" class="reveal"></section>
+
+    <!-- NAVEGACIÓN -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-pergamino-300">
+      <a href="conquista.html" class="px-5 py-3 rounded-2xl bg-pergamino-200/80 hover:bg-pergamino-300 text-tinta-900 text-sm font-semibold">&larr; Cap. II: La Conquista</a>
+      <a href="siglo-xix.html" class="px-6 py-3 rounded-2xl bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 text-sm font-semibold shadow-sm">Continuar al Cap. IV: Siglo XIX &rarr;</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data-historia.js"></script>
+  <script src="assets/js/data-cartillas-galerias.js"></script>
+  <script src="assets/js/cartilla-compare.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const INFO = {
+        1539: {
+          tag: '1539 · LLEGADA DE ROBLEDO',
+          title: 'Más de 40.000 habitantes',
+          desc: 'Las 14 parcialidades de la provincia de Humbra/Anserma conformaban una densa sociedad agrícola, salinera y orfebre. En apenas veinte años, la guerra, las epidemias de viruela y el trabajo minero arrasarían más del 80% de la población.'
+        },
+        1559: {
+          tag: '1559 · VISITA DEL OIDOR TOMÁS LÓPEZ MEDEL',
+          title: '6.391 personas en la región',
+          desc: 'Primera gran tasación oficial de la Real Audiencia: apenas ~1.476 indígenas tributarios quedan bajo control directo de encomenderos, dos años después de la gran rebelión indígena de 1557 y de las denuncias del Obispo Juan del Valle (1554).'
+        },
+        1583: {
+          tag: '1583 · MEMORIA DE FRANCISCO GUILLÉN CHAPARRO',
+          title: '6.195 habitantes + >1.000 esclavos negros',
+          desc: 'En plena cúspide aurífera (70.000 pesos de oro/año según Fray Gerónimo de Escobar), los indígenas tributarios caen por debajo de 1.500 y las cuadrillas africanas esclavizadas se convierten en la principal fuerza minera.'
+        },
+        1627: {
+          tag: '1627 · VISITA DE LESMES DE ESPINOSA Y SARAVIA',
+          title: '2.411 habitantes (465 indios tributarios)',
+          desc: 'Tras la epidemia de 1620 y la Guerra de los Pijaos, el oidor halla la ciudad arruinada. Para frenar la extinción, crea el Resguardo Indígena de Nuestra Señora de la Concepción de Tabuya (6–7 de marzo de 1627).'
+        },
+        1793: {
+          tag: '1793 · CENSO COLONIAL DE ANSERMA VIEJO',
+          title: '414 adultos · 0 blancos',
+          desc: 'Setenta años después del traslado del cabildo a Ansermanuevo (1722), Anserma Viejo sobrevive con 330 indios libres, 56 encomendados, 27 esclavos afro y 1 sacerdote. La semilla mestiza y popular había salvado a la ciudad del olvido.'
+        }
+      };
+
+      const dots = document.querySelectorAll('#colonial-chart-svg .map-hotspot');
+      const box = document.getElementById('demo-detail');
+
+      dots.forEach((d) => {
+        const activate = () => {
+          const y = d.getAttribute('data-demo');
+          const item = INFO[y];
+          if (!item) return;
+          dots.forEach((x) => x.classList.remove('active'));
+          d.classList.add('active');
+          box.innerHTML = `
+            <span class="font-mono text-xs font-bold text-arcilla-700">${item.tag}</span>
+            <h3 class="font-serif text-xl font-bold text-tinta-900">${item.title}</h3>
+            <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">${item.desc}</p>
+          `;
+        };
+        d.addEventListener('click', activate);
+        d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+      });
+    });
+  </script>
+</body>
+</html>

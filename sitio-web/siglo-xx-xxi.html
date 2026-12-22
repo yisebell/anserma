@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V–VI. Anserma en los Siglos XX y XXI (1905–2026) — Anserma Histórica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='20' fill='%23fff'/%3E%3Crect y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='12' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='24' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='36' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='48' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body data-page="siglo-xx-xxi" class="font-sans text-tinta-800 antialiased">
+  <div id="site-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+    <!-- CABECERA -->
+    <section class="rounded-3xl bg-gradient-to-br from-cafetal-50 via-pergamino-50 to-oro-50 border border-cafetal-300/80 p-7 sm:p-11 shadow-editorial">
+      <div class="max-w-4xl space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-cartilla">Capítulos V y VI · Basado en Cartilla 5 (Grados 10.º–11.º)</span>
+          <span class="badge-complemento">+ Memoria Crítica y Siglo XXI (2000–2026)</span>
+          <a href="assets/descargas/cartilla-5-historia-anserma-grados-10-11.pdf" download class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 transition-colors">⬇ Descargar Cartilla 5 (PDF · 2.2 MB)</a>
+        </div>
+        <div class="font-mono text-xs text-cafetal-800 font-semibold tracking-wider uppercase">1905 — 2026 · Departamento de Caldas · Patrimonio Mundial UNESCO (2011)</div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-extrabold text-tinta-900 leading-tight">
+          De la Calle Real al Siglo XXI: <span class="text-cafetal-700">Desarrollo, Memoria</span> y Patrimonio Vivo
+        </h1>
+        <p class="text-base sm:text-lg text-tinta-700 leading-relaxed">
+          Desde su ingreso al recién creado <strong>Departamento de Caldas (1905)</strong> como su «Abuela», Anserma vivió la épica de la luz eléctrica, el primer automóvil subido en mulas, las campanas italianas en bueyes, el paso de Gardel y el IV Centenario (1939). Completamos la Cartilla 5 extendiendo el relato hasta 2026: memoria de paz, <strong>Paisaje Cultural Cafetero UNESCO</strong>, <strong>Teatro TEAN</strong> y <strong>Capital Nacional de la Seda</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDER INTERACTIVO SVG: EVOLUCIÓN URBANA DE LA CALLE REAL (1539–2026) -->
+    <section class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-9 shadow-editorial reveal space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="badge-cartilla">Urbanismo Interactivo SVG · La Cuchilla</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Crecimiento longitudinal de la Calle Real (1539–2026)</h2>
+        </div>
+        <div class="flex items-center gap-3 bg-pergamino-100 px-4 py-2.5 rounded-2xl border border-pergamino-300">
+          <span class="text-xs font-mono font-bold text-tinta-600">ÉPOCA:</span>
+          <input id="urban-slider" type="range" min="0" max="4" value="4" step="1" class="w-40 accent-cafetal-700 cursor-pointer">
+          <span id="urban-year-badge" class="font-mono text-sm font-extrabold text-cafetal-800 min-w-[3.4rem] text-right">2026</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <svg id="urban-svg" viewBox="0 0 660 250" class="w-full h-auto rounded-2xl bg-gradient-to-r from-[#ECF7F1] via-[#FAF5EB] to-[#F2E7D3] border border-pergamino-300" role="img" aria-label="Evolución urbana de la Calle Real de Anserma de sur a norte">
+            <!-- Lomo de la cuchilla -->
+            <path d="M 0 190 Q 170 155 340 162 T 660 175 L 660 250 L 0 250 Z" fill="#1B6348" opacity="0.18"/>
+            <!-- Eje vial: La Calle Real (Sur a Norte) -->
+            <line x1="35" y1="165" x2="625" y2="165" stroke="#453022" stroke-width="8" stroke-linecap="round"/>
+            <line x1="35" y1="165" x2="625" y2="165" stroke="#ECC95C" stroke-width="1.8" stroke-dasharray="10 8"/>
+
+            <!-- Sector 0: Núcleo 1539–1793 (Cementerio / Santa Bárbara / Parque Robledo) -->
+            <g id="urb-layer-0">
+              <rect x="118" y="122" width="38" height="39" fill="#C55236" stroke="#572219" stroke-width="1.5"/>
+              <polygon points="128,122 137,96 146,122" fill="#A53F28"/>
+              <circle cx="215" cy="146" r="16" fill="#247D5B" opacity="0.9"/>
+              <text x="137" y="192" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="700" fill="#22160F">Santa Bárbara</text>
+              <text x="215" y="192" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="700" fill="#22160F">Parque Robledo</text>
+              <text x="58" y="192" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#5C4230">SUR · Cementerio</text>
+            </g>
+
+            <!-- Sector 1: 1910–1930 (Casonas de tapia y teja, Plaza Ospina/Galería, luz 1914) -->
+            <g id="urb-layer-1">
+              <rect x="255" y="128" width="26" height="33" fill="#FAF0CD" stroke="#825314" stroke-width="1.5"/>
+              <polygon points="252,128 268,116 284,128" fill="#A53F28"/>
+              <rect x="288" y="124" width="34" height="37" fill="#FAF0CD" stroke="#825314" stroke-width="1.5"/>
+              <polygon points="285,124 305,112 325,124" fill="#C55236"/>
+              <text x="295" y="206" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="700" fill="#825314">Plaza Ospina / Casonas</text>
+            </g>
+
+            <!-- Sector 2: 1939–1955 (IV Centenario: Arango Zea, Hospital, Colegio de Occidente) -->
+            <g id="urb-layer-2">
+              <circle cx="362" cy="147" r="14" fill="#3CA37A"/>
+              <rect x="388" y="126" width="38" height="35" fill="#DFEAEE" stroke="#3A5E70" stroke-width="1.5"/>
+              <text x="362" y="192" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="700" fill="#164E3A">Arango Zea</text>
+              <text x="394" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#2E4B5B">Col. Occidente (1947)</text>
+            </g>
+
+            <!-- Sector 3: 1963–1989 (Expansión Norte: Templo del Carmen, San Isidro, Reconstrucción 1986) -->
+            <g id="urb-layer-3">
+              <rect x="448" y="116" width="30" height="45" fill="#FAF5EB" stroke="#4A7589" stroke-width="1.5"/>
+              <polygon points="454,116 463,94 472,116" fill="#4A7589"/>
+              <rect x="488" y="132" width="34" height="29" fill="#E5D3B3" stroke="#5C4230" stroke-width="1.4"/>
+              <text x="463" y="192" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="700" fill="#2E4B5B">El Carmen (1963)</text>
+              <text x="506" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#5C4230">San Isidro</text>
+            </g>
+
+            <!-- Sector 4: 1990–2026 (Taijara, Galicia, Los Sauces, Terminal La Pradera 1997, Mirador Cristo Rey) -->
+            <g id="urb-layer-4">
+              <rect x="534" y="128" width="36" height="33" fill="#D2EDE0" stroke="#1B6348" stroke-width="1.5"/>
+              <rect x="578" y="132" width="40" height="29" fill="#FAF0CD" stroke="#C88D22" stroke-width="1.6"/>
+              <text x="552" y="118" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#164E3A">Taijara / Galicia</text>
+              <text x="598" y="192" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="700" fill="#654014">La Pradera (Terminal)</text>
+            </g>
+
+            <text x="30" y="34" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#5C4230">SUR (Antiguo Camino Real)</text>
+            <text x="470" y="34" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#164E3A">NORTE (Expansión Contemporánea) &rarr;</text>
+          </svg>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div id="urban-caption-box" class="p-5 rounded-2xl bg-cafetal-50 border border-cafetal-200 space-y-2">
+            <span class="font-mono text-xs font-bold text-cafetal-800">1990–2026 · CIUDAD PATRIMONIAL</span>
+            <h3 class="font-serif text-xl font-bold text-tinta-900">De la cuchilla colonial al siglo XXI</h3>
+            <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+              Con la expansión hacia Taijara, Galicia, San Isidro, Los Sauces y la Terminal de Transportes en La Pradera (1997), Anserma combina hoy su arquitectura tradicional cafetera con su dinamismo comercial y cultural en el Paisaje Cultural Cafetero UNESCO.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRÓNICA EN IMÁGENES Y HITOS DEL SIGLO XX (CARTILLA 5) -->
+    <section class="reveal space-y-6">
+      <div>
+        <span class="badge-cartilla">Crónica Viva · Cartilla 5</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Episodios inolvidables del siglo XX en Anserma</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article class="p-5 rounded-3xl bg-pergamino-50 border border-pergamino-300 space-y-2.5 card-editorial">
+          <div class="font-mono text-xs font-bold text-oro-800">1905 – 1915 · EL DESPERTAR MODERNO</div>
+          <h3 class="font-serif text-lg font-bold text-tinta-900">Caldas, Luz Eléctrica y Cine Mudo</h3>
+          <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+            En <strong>1905</strong> nace Caldas y Anserma (13.500 hab. en 1910) emprende la construcción del Templo de Santa Bárbara con el Pbro. Ismael Sepúlveda. En <strong>1913</strong> Emilio Murillo ovaciona la orquesta local; en <strong>1914</strong> la planta de Cauya (Salazar Hermanos) ilumina la Calle Real con bombillas de filamento de bambú; en <strong>1915</strong> Roberto Quintero trae el cine mudo con Chaplin musicalizado en vivo por bandola, tiple y guitarra.
+          </p>
+        </article>
+
+        <article class="p-5 rounded-3xl bg-pergamino-50 border border-pergamino-300 space-y-2.5 card-editorial">
+          <div class="font-mono text-xs font-bold text-arcilla-700">1921 – 1928 · HAZAÑAS DE ARRIERÍA</div>
+          <h3 class="font-serif text-lg font-bold text-tinta-900">Un carro en mulas y campanas italianas en bueyes</h3>
+          <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+            En <strong>1921</strong>, Efraín «Mono» Vélez sube el primer automóvil desarmado a lomo de mula desde Manizales. Siete años después, en <strong>1928</strong>, el arriero <strong>Antonio José Monsalve</strong> corona la cuchilla cargando en bueyes desde La Virginia las dos campanas italianas de Santa Bárbara, generosamente donadas por los hermanos <strong>Ricardo y Dorancell Eastman</strong> (quienes, curiosamente, no eran creyentes).
+          </p>
+        </article>
+
+        <article class="p-5 rounded-3xl bg-pergamino-50 border border-pergamino-300 space-y-2.5 card-editorial">
+          <div class="font-mono text-xs font-bold text-cafetal-800">1930 – 1939 · CARRETERA, GARDEL Y IV CENTENARIO</div>
+          <h3 class="font-serif text-lg font-bold text-tinta-900">Tango eterno y título de «La Abuela»</h3>
+          <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+            En <strong>1930</strong> se abre la carretera a La Virginia, llega el teléfono y el pueblo escucha por radio la posesión de Enrique Olaya Herrera. En <strong>1935</strong>, el paso del féretro de <strong>Carlos Gardel</strong> enciende el fervor tanguero del <em>Café Imperial</em>. En <strong>1939</strong>, la Nación ratifica a Anserma (Caldas) como la ciudad fundada en 1539 y estalla el apoteósico IV Centenario.
+          </p>
+        </article>
+
+        <article class="p-5 rounded-3xl bg-pergamino-50 border border-pergamino-300 space-y-2.5 card-editorial">
+          <div class="font-mono text-xs font-bold text-niebla-800">1947 – 1966 · EDUCACIÓN Y CIVISMO</div>
+          <h3 class="font-serif text-lg font-bold text-tinta-900">Colegio de Occidente, Fiestas del Regreso y Caldas</h3>
+          <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+            Nacen el <strong>Colegio de Occidente (1947)</strong> —consolidado por el Pbro. Hernando García—, Bomberos y CHEC (1955), la emisora <strong>La Voz de Anserma (1957)</strong>, la Normal (1959), las <strong>I Fiestas del Regreso (1961)</strong> y el Templo del Carmen (1963). En <strong>1965</strong>, ante la creación de Risaralda, Anserma decide permanecer en Caldas.
+          </p>
+        </article>
+
+        <article class="p-5 rounded-3xl bg-pergamino-50 border border-pergamino-300 space-y-2.5 card-editorial">
+          <div class="font-mono text-xs font-bold text-arcilla-700">1983 – 1989 · FUEGO, MÚSICA Y 450 AÑOS</div>
+          <h3 class="font-serif text-lg font-bold text-tinta-900">Reconstrucción de Santa Bárbara y Lucho Bermúdez</h3>
+          <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">
+            Tras el devastador incendio de enero de <strong>1983</strong> que consumió el templo y valiosos archivos fotográficos (como los de <em>Fotoyos</em>), todo el municipio se unió para erigir el actual templo en ladrillo a la vista (<strong>1986</strong>), celebrado junto al inolvidable concierto de <strong>Lucho Bermúdez (1985)</strong> y las fiestas de los 450 años (1989).
+          </p>
+        </article>
+
+        <!-- Tarjeta visual de Santa Bárbara + Gardel + Lucho -->
+        <figure class="rounded-3xl bg-pergamino-50 border border-pergamino-300 overflow-hidden shadow-sm cursor-pointer flex flex-col" data-lightbox data-title="Templo Parroquial de Santa Bárbara · Anserma, Caldas" data-caption="Emblema arquitectónico en ladrillo a la vista reconstruido por la comunidad tras el incendio de 1983 (Wikimedia Commons · CC BY-SA 4.0).">
+          <div class="portrait-frame h-44 flex-1">
+            <img src="assets/img/anserma-santa-barbara.jpg" alt="Parroquia de Santa Bárbara en Anserma, Caldas" class="w-full h-full object-cover">
+          </div>
+          <figcaption class="p-3.5 text-xs text-tinta-600">
+            <strong>Templo de Santa Bárbara:</strong> Reconstruido por el empuje cívico ansermeño entre 1983 y 1986. <em>(Clic para ampliar)</em>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Mini tira de retratos culturales del siglo XX -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-pergamino-50 border border-pergamino-300 cursor-pointer" data-lightbox data-title="Enrique Olaya Herrera (1930)" data-caption="Fotografía de Benjamín de la Calle. Su posesión el 7 de agosto de 1930 fue la primera transmisión radial colectiva en la plaza de Anserma.">
+          <img src="assets/img/enrique-olaya-herrera.jpg" alt="Enrique Olaya Herrera" class="w-16 h-16 rounded-xl object-cover object-top shrink-0">
+          <div>
+            <div class="font-mono text-[10px] text-oro-700 font-bold">RADIO · 1930</div>
+            <div class="font-serif font-bold text-sm text-tinta-900">Enrique Olaya Herrera</div>
+            <p class="text-[11px] text-tinta-600">Posesión oída por megáfono de latón.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-pergamino-50 border border-pergamino-300 cursor-pointer" data-lightbox data-title="Carlos Gardel (Paso de su féretro, 1935)" data-caption="El cortejo fúnebre de Gardel rumbo a Buenaventura cruzó Anserma en 1935, sellando la cultura tanguera de sus cafés.">
+          <img src="assets/img/carlos-gardel.png" alt="Carlos Gardel" class="w-16 h-16 rounded-xl object-cover object-top shrink-0">
+          <div>
+            <div class="font-mono text-[10px] text-arcilla-700 font-bold">TANGO · 1935</div>
+            <div class="font-serif font-bold text-sm text-tinta-900">Carlos Gardel</div>
+            <p class="text-[11px] text-tinta-600">Su paso encendió el culto al tango local.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-pergamino-50 border border-pergamino-300 cursor-pointer" data-lightbox data-title="Maestro Lucho Bermúdez (Concierto de 1985)" data-caption="Presentación histórica de su orquesta en Anserma en 1985.">
+          <img src="assets/img/lucho-bermudez.jpg" alt="Lucho Bermúdez" class="w-full max-w-[4rem] h-16 rounded-xl object-cover object-top shrink-0">
+          <div>
+            <div class="font-mono text-[10px] text-cafetal-700 font-bold">MÚSICA · 1985</div>
+            <div class="font-serif font-bold text-sm text-tinta-900">Lucho Bermúdez</div>
+            <p class="text-[11px] text-tinta-600">Ovacionado junto al legado de A. Mercado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSPECTIVA AMPLIADA: MEMORIA CRÍTICA (VIOLENCIA Y CONFLICTO) + ANSERMA SIGLO XXI -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-7 reveal">
+      <div class="lg:col-span-5 rounded-3xl callout-archivo border border-arcilla-300 p-6 sm:p-8 space-y-4">
+        <span class="badge-archivo">Memoria Crítica y Resiliencia (1948–2005)</span>
+        <h2 class="font-serif text-2xl font-bold text-tinta-900">Las heridas que la comunidad supo transformar en paz</h2>
+        <p class="text-sm text-tinta-700 leading-relaxed">
+          Para comprender la historia completa con honestidad —más allá del brillo de las efemérides—, es imprescindible recordar que la zona cafetera del Viejo Caldas sufrió con rigor la <strong>Violencia bipartidista de los años 1948–1958</strong>, cuando las tensiones entre liberales y conservadores golpearon veredas, ferias y familias campesinas.
+        </p>
+        <p class="text-sm text-tinta-700 leading-relaxed">
+          Décadas después, a fines de los años 80 y durante los 90, la bonanza cafetera y la ubicación estratégica del occidente atrajeron incursiones de actores armados ilegales (guerrillas y paramilitares), provocando desplazamiento y dolor en veredas como <em>Concharí, La Florida, Consuelo, La Uría y Tierra Alta</em>. Frente a esa prueba, las familias campesinas, líderes cívicos y procesos de restitución y memoria han demostrado una admirable capacidad de reconciliación y dignidad.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 rounded-3xl callout-complemento border border-cafetal-300 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="badge-complemento">Capítulo VI · Anserma en el Siglo XXI (2000–2026)</span>
+          <span class="font-mono text-xs font-bold text-cafetal-800">487 AÑOS · LA ABUELA DE CALDAS</span>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900">Patrimonio Mundial UNESCO, Seda Artesanal y Teatro</h2>
+        <p class="text-sm sm:text-base text-tinta-700 leading-relaxed">
+          En el siglo XXI, con una población estimada entre <strong>33.000 y 37.700 habitantes</strong> (DANE) repartidos entre su cabecera urbana sobre la cuchilla y sus fértiles veredas cafeteras, Anserma se proyecta al mundo desde cuatro pilares que unen pasado y futuro:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-pergamino-50 border border-cafetal-200">
+            <h3 class="font-serif font-bold text-base text-cafetal-900">Paisaje Cultural Cafetero (UNESCO, 2011)</h3>
+            <p class="text-xs text-tinta-700 mt-1 leading-relaxed">Inscrita el 25 de junio de 2011 en la Lista de Patrimonio Mundial por sus fincas de ladera, arquitectura tradicional, cafés especiales, plátano y cultura campesina.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-pergamino-50 border border-oro-300">
+            <h3 class="font-serif font-bold text-base text-oro-900">Capital Nacional de la Seda</h3>
+            <p class="text-xs text-tinta-700 mt-1 leading-relaxed">Orgullo singular de Colombia: asociaciones de artesanas y tejedoras (como <em>Seda y Punto</em>) crían el gusano de seda con morera y tejen a mano ruanas, chales y bufandas únicas.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-pergamino-50 border border-arcilla-200">
+            <h3 class="font-serif font-bold text-base text-arcilla-900">Teatro Experimental (TEAN) y Cultura</h3>
+            <p class="text-xs text-tinta-700 mt-1 leading-relaxed">Heredera de «La Reja en el Aire» y de poetas como Herman Lema Atehortúa, Anserma lidera el Festival Departamental de Teatro y Circo de Caldas y sus tradicionales Fiestas del Regreso.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-pergamino-50 border border-niebla-200">
+            <h3 class="font-serif font-bold text-base text-niebla-900">Turismo de Naturaleza y Memoria</h3>
+            <p class="text-xs text-tinta-700 mt-1 leading-relaxed">Avistamiento de aves, miradores de Cristo Rey y la cuchilla, rutas cafeteras de paz y la vigencia de la Cátedra de Historia de Anserma para las nuevas generaciones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA COMPARATIVA: ARCHIVO Y DIBUJOS DE CARTILLA 5 VS. RECREACIÓN MODERNA -->
+    <section id="ilustraciones-cartilla" data-cartilla-gallery="moderno" class="reveal"></section>
+
+    <!-- NAVEGACIÓN -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-pergamino-300">
+      <a href="siglo-xix.html" class="px-5 py-3 rounded-2xl bg-pergamino-200/80 hover:bg-pergamino-300 text-tinta-900 text-sm font-semibold">&larr; Cap. IV: Siglo XIX</a>
+      <a href="atlas.html" class="px-6 py-3 rounded-2xl bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 text-sm font-semibold shadow-sm">Explorar el Atlas Interactivo y Vecinos &rarr;</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data-historia.js"></script>
+  <script src="assets/js/data-cartillas-galerias.js"></script>
+  <script src="assets/js/cartilla-compare.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STAGES = [
+        {
+          year: '1539–1793',
+          tag: 'NÚCLEO COLONIAL EN LA LOMA UMBRA',
+          title: 'Una sola calle larga de guadua y paja',
+          desc: 'Como describió Guillén Chaparro en 1583, la villa nació longitudinalmente entre el entorno de Santa Bárbara y el Parque Jorge Robledo, abasteciéndose de los chorros laterales de la cuchilla.'
+        },
+        {
+          year: '1910–1930',
+          tag: 'BONANZA AURÍFERA Y TAPIA PISADA',
+          title: 'Casonas de teja, luz eléctrica y Plaza Ospina',
+          desc: 'Con la llegada de administradores mineros y tapieros antioqueños, los ranchos de vara en tierra cedieron paso a amplias casonas, alumbrado desde Cauya (1914), cines y la Plaza Ospina (1925).'
+        },
+        {
+          year: '1939–1955',
+          tag: 'IV CENTENARIO Y CONSOLIDACIÓN CÍVICA',
+          title: 'Parque Arango Zea, Hospital y Colegio de Occidente',
+          desc: 'Las obras del IV Centenario (1939), la carretera a La Virginia y la fundación del Colegio de Occidente (1947) y la subestación CHEC (1955) empujaron el crecimiento hacia el centro-norte.'
+        },
+        {
+          year: '1963–1989',
+          tag: 'EXPANSIÓN AL NORTE Y RECONSTRUCCIÓN',
+          title: 'Templo del Carmen, San Isidro y nuevo Templo de Santa Bárbara',
+          desc: 'Con la iglesia de Nuestra Señora del Carmen (1963) y el barrio San Isidro (1966), la ciudad se expande decididamente al norte y demuestra su fibra cívica reconstruyendo Santa Bárbara tras el incendio de 1983.'
+        },
+        {
+          year: '1990–2026',
+          tag: 'CIUDAD PATRIMONIAL DEL SIGLO XXI',
+          title: 'De la cuchilla colonial al Paisaje Cultural Cafetero UNESCO',
+          desc: 'Con Taijara, Galicia, Los Sauces y la Terminal de La Pradera (1997), Anserma articula hoy su herencia de bahareque, su caficultura de especialidad, el teatro TEAN y su liderazgo como Capital Nacional de la Seda.'
+        }
+      ];
+
+      const slider = document.getElementById('urban-slider');
+      const badge = document.getElementById('urban-year-badge');
+      const box = document.getElementById('urban-caption-box');
+
+      function updateUrban(val) {
+        const idx = parseInt(val, 10);
+        const st = STAGES[idx];
+        badge.textContent = st.year.split('–').pop();
+        for (let i = 0; i <= 4; i++) {
+          const g = document.getElementById('urb-layer-' + i);
+          if (g) {
+            g.style.transition = 'opacity 0.4s ease';
+            g.style.opacity = i <= idx ? '1' : '0.12';
+          }
+        }
+        box.innerHTML = `
+          <span class="font-mono text-xs font-bold text-cafetal-800">${st.year} · ${st.tag}</span>
+          <h3 class="font-serif text-xl font-bold text-tinta-900">${st.title}</h3>
+          <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed">${st.desc}</p>
+        `;
+      }
+
+      slider.addEventListener('input', (e) => updateUrban(e.target.value));
+      updateUrban(4);
+    });
+  </script>
+</body>
+</html>

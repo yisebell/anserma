@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personajes Históricos, Diccionario de la Época y Cartillas PDF — Anserma Histórica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='20' fill='%23fff'/%3E%3Crect y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='12' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='24' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='36' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='48' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body data-page="archivo" class="font-sans text-tinta-800 antialiased">
+  <div id="site-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+    <!-- CABECERA -->
+    <section class="rounded-3xl bg-gradient-to-br from-tinta-900 via-tinta-800 to-cafetal-900 text-pergamino-100 border border-oro-500/40 p-7 sm:p-11 shadow-editorial">
+      <div class="max-w-4xl space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-oro-400 text-tinta-900">20 Protagonistas · Retratos + Recreaciones Opcionales</span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-cafetal-700 text-pergamino-100">Diccionario de la Época + 5 Cartillas PDF</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-extrabold text-pergamino-50 leading-tight">
+          Rostros, <span class="text-oro-300">Diccionario de la Época</span> y Archivo Descargable
+        </h1>
+        <p class="text-base sm:text-lg text-pergamino-200/90 leading-relaxed">
+          Explora a los protagonistas de cinco siglos —donde los personajes sin retrato de época te permiten decidir si deseas ver una <strong>recreación histórica aproximada</strong>—, consulta nuestro <strong>Diccionario de la Época (44 términos)</strong> y descarga las <strong>5 cartillas originales en PDF</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- GALERÍA INTERACTIVA DE PERSONAJES CON CONSENTIMIENTO PARA RECREACIONES -->
+    <section class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="badge-archivo">Galería Biográfica · Transparencia Histórica</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Protagonistas de la Historia de Anserma</h2>
+          <p class="text-xs sm:text-sm text-tinta-600 mt-1">
+            En los personajes sin retrato histórico documentado (como Ocuzca, Tucarma o el Alcalde Parra), puedes elegir si deseas revelar una recreación aproximada inspirada en las crónicas.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggle-all-approx" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-oro-400 bg-oro-100 hover:bg-oro-200 text-oro-900 transition-colors">
+            👁️ Mostrar recreaciones aproximadas
+          </button>
+          <div class="flex flex-wrap gap-1.5" id="char-filters">
+            <button type="button" data-era="all" class="tab-btn active px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Todos</button>
+            <button type="button" data-era="Conquista" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Umbra y Conquista</button>
+            <button type="button" data-era="Colonia" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Colonia</button>
+            <button type="button" data-era="Siglo XIX" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Siglo XIX</button>
+            <button type="button" data-era="Siglo XX" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Siglos XX y XXI</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="characters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Generado desde ANSERMA_DATA.characters -->
+      </div>
+    </section>
+
+    <!-- DICCIONARIO HISTÓRICO DE LA ÉPOCA (44 TÉRMINOS) -->
+    <section id="glosario" class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-9 shadow-editorial reveal space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="badge-complemento">Diccionario de la Época · 44 Términos Históricos</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Vocabulario Umbra, Colonial, Minero y Republicano</h2>
+          <p class="text-xs sm:text-sm text-tinta-600 mt-1">
+            💡 <strong>Truco interactivo:</strong> en cualquier página de este sitio, <em>selecciona una palabra con el ratón</em> (por ejemplo: <strong>encomienda, tamemes, rollo, ancer, boleteo o mazamorrero</strong>) y aparecerá automáticamente una tarjeta flotante con su significado.
+          </p>
+        </div>
+        <input id="glossary-search" type="text" placeholder="Buscar término (ej. Oidor, Ancer, Legua, Cepo)..." class="w-full lg:w-80 px-4 py-2 rounded-xl text-xs sm:text-sm bg-pergamino-100 border border-pergamino-300 text-tinta-900 focus:outline-none focus:border-cafetal-600">
+      </div>
+
+      <div class="flex flex-wrap gap-1.5" id="glossary-era-filters">
+        <button type="button" data-gera="all" class="tab-btn active px-3 py-1 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Todas las épocas</button>
+        <button type="button" data-gera="Prehispánica" class="tab-btn px-3 py-1 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Prehispánica / Umbra</button>
+        <button type="button" data-gera="Conquista" class="tab-btn px-3 py-1 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Conquista</button>
+        <button type="button" data-gera="Colonia" class="tab-btn px-3 py-1 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Colonia y Minería</button>
+        <button type="button" data-gera="Siglo XIX" class="tab-btn px-3 py-1 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Siglo XIX</button>
+        <button type="button" data-gera="XX" class="tab-btn px-3 py-1 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Siglos XX–XXI</button>
+      </div>
+
+      <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Generado desde ANSERMA_DATA.glossary -->
+      </div>
+    </section>
+
+    <!-- CENTRO DE DESCARGA DE LAS 5 CARTILLAS ORIGINALES (PDF) -->
+    <section id="descargas" class="rounded-3xl bg-pergamino-50 border-2 border-cafetal-300 p-6 sm:p-9 shadow-editorial reveal space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="badge-cartilla">Biblioteca Descargable · Obra Original del Lic. Luis Gabriel Montoya</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Descarga las 5 Cartillas Originales de Anserma (PDF)</h2>
+          <p class="text-xs sm:text-sm text-tinta-600 mt-1 max-w-3xl">
+            Aquí puedes descargar o abrir en línea las cinco cartillas originales en PDF (382 páginas en total) que fundamentan e inspiran esta plataforma digital complementaria.
+          </p>
+        </div>
+      </div>
+
+      <div id="archive-cartillas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Generado desde ANSERMA_DATA.cartillas -->
+      </div>
+    </section>
+
+    <!-- BIBLIOGRAFÍA, ARCHIVOS Y HOMENAJE COMPLETO -->
+    <section class="rounded-3xl callout-cartilla border-2 border-oro-300 p-6 sm:p-9 shadow-sm reveal space-y-6">
+      <div>
+        <span class="badge-cartilla">Créditos, Fuentes Primarias y Agradecimientos</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Cimientos Documentales de este Tratado</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs sm:text-sm text-tinta-700 leading-relaxed">
+        <div class="p-5 rounded-2xl bg-pergamino-50 border border-oro-200 space-y-2.5">
+          <h3 class="font-serif font-bold text-base text-tinta-900">1. Obra Base (Homenajeada)</h3>
+          <ul class="space-y-1.5">
+            <li>• <strong>Montoya Montoya, Luis Gabriel</strong> (2001–2003). <em>Cartillas 1 a 5 de la Cátedra de Historia de Anserma (Grados 6.º a 11.º)</em>. Proyecto de Grado con Mención de Honor, Universidad de Caldas; Alcaldía Municipal de Anserma (2003). Asesor: Dr. José Omar Serna Restrepo. Redacción y portadas: Francisco Andrés Ramírez y Luis Gabriel Montoya.</li>
+            <li>• <strong>Abad Salazar, Inés Lucía</strong> (1955). <em>Los «Ansermas»</em>. Pontificia Universidad Javeriana.</li>
+            <li>• <strong>Salazar Santacoloma, Edgardo</strong> (1939). <em>Homenaje del Concejo a Anserma en su Cuarto Centenario</em>.</li>
+            <li>• <strong>Restrepo, Arturo y Roberto</strong> (1957). <em>Fundación de Anserma</em>.</li>
+            <li>• <strong>Ospina, Carlos Arturo</strong> (1992). <em>Noticias de la Anserma Histórica</em>.</li>
+          </ul>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-pergamino-50 border border-arcilla-200 space-y-2.5">
+          <h3 class="font-serif font-bold text-base text-tinta-900">2. Archivos Españoles y Crónicas</h3>
+          <ul class="space-y-1.5">
+            <li>• <strong>Archivo General de Indias (AGI, Sevilla):</strong> <em>Descripción de los pueblos de la provincia de Ancerma</em> (Jorge Robledo, c. 1540); Probanzas y Juicio de Residencia a Sebastián de Belalcázar (Oidor Francisco Briceño, 1550); Carta de Doña María de Carvajal (1547).</li>
+            <li>• <strong>Cronistas primarios:</strong> Pedro Cieza de León (<em>Crónica del Perú</em>, 1553); Pedro Sarmiento (1540); Juan Bautista Sardela (1540); Bartolomé de las Casas (1552); Juan López de Velasco (1574); Fray Gerónimo de Escobar (1582); Francisco Guillén Chaparro (1583); Juan de Castellanos (1586); Fray Pedro Simón (1623); Lucas Fernández de Piedrahita.</li>
+            <li>• <strong>AGN (Bogotá) y Archivo Histórico de Popayán:</strong> Visitas de Tomás López Medel (1559) y Lesmes de Espinosa y Saravia (1627); expedientes del traslado de Anserma (1722–1723).</li>
+          </ul>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-pergamino-50 border border-cafetal-200 space-y-2.5">
+          <h3 class="font-serif font-bold text-base text-tinta-900">3. Estudios Modernos, Regionales e Imágenes</h3>
+          <ul class="space-y-1.5">
+            <li>• <strong>Rendón García, Guillermo y Gelemur, Anielka</strong> (1998–2011). <em>Samoga</em> y <em>La lengua Umbra: Descubrimiento, Endolingüística, Arqueolingüística</em> (MinCultura / U. de Caldas).</li>
+            <li>• <strong>Historiografía del Gran Caldas y Minería Afro:</strong> Albeiro Valencia Llano, Alfredo Cardona Tobón, Germán Colmenares, Jean-Baptiste Boussingault (<em>Memorias</em>), Comisión Corográfica de Agustín Codazzi.</li>
+            <li>• <strong>Patrimonio y Siglo XXI:</strong> UNESCO — Paisaje Cultural Cafetero (2011), DANE, Museo del Oro / Banrepcultural.</li>
+            <li>• <strong>Créditos visuales:</strong> Retratos históricos en Dominio Público / CC BY-SA (Wikimedia Commons, Museo de Antioquia, Museo del Oro) y recreaciones históricas aproximadas (IA) claramente identificadas para personajes sin retrato de época.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data-historia.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const data = window.ANSERMA_DATA;
+      if (!data) return;
+
+      const revealedSet = new Set();
+      let showAllApprox = false;
+
+      function fallbackEmblemSVG(c, initials) {
+        const themes = {
+          umbra: { bg1: '#164E3A', bg2: '#0C2B20', accent: '#ECC95C', label: 'Memoria Ancestral Umbra' },
+          arcilla: { bg1: '#863220', bg2: '#572219', accent: '#F4DF95', label: 'Resistencia Indígena' },
+          oro: { bg1: '#825314', bg2: '#4D3112', accent: '#FAF0CD', label: 'Registro Histórico' },
+          cafetal: { bg1: '#1B6348', bg2: '#123D2E', accent: '#F4DF95', label: 'Patrimonio Ansermeño' }
+        };
+        const t = themes[c.svgTheme] || themes.oro;
+        const hasApprox = Boolean(c.approxImage);
+
+        return `
+          <div class="w-full h-60 flex flex-col items-center justify-center relative overflow-hidden px-4 text-center" style="background: linear-gradient(135deg, ${t.bg1}, ${t.bg2});">
+            <svg viewBox="0 0 180 140" class="w-28 h-24 opacity-95">
+              <circle cx="90" cy="70" r="58" fill="none" stroke="${t.accent}" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.5"/>
+              <circle cx="90" cy="70" r="44" fill="none" stroke="${t.accent}" stroke-width="2.2"/>
+              <text x="90" y="81" text-anchor="middle" font-family="Fraunces, serif" font-size="32" font-weight="800" fill="${t.accent}">${initials}</text>
+            </svg>
+            <span class="text-[10.5px] font-mono uppercase tracking-wider mt-1" style="color:${t.accent}; opacity:0.9;">No existe retrato de época</span>
+            ${hasApprox ? `
+              <button type="button" data-reveal-approx="${c.id}" class="mt-2.5 px-3.5 py-1.5 rounded-xl bg-oro-400 hover:bg-oro-300 text-tinta-900 text-[11px] font-bold shadow-md transition-colors">
+                ¿Ver recreación aproximada?
+              </button>
+            ` : `<span class="text-[10px] text-pergamino-200/70 mt-1">Investigador contemporáneo</span>`}
+          </div>
+        `;
+      }
+
+      const grid = document.getElementById('characters-grid');
+      const filterBtns = document.querySelectorAll('#char-filters button');
+      const toggleAllBtn = document.getElementById('toggle-all-approx');
+      let activeEra = 'all';
+
+      function renderChars() {
+        const list = data.characters.filter((c) => {
+          if (activeEra === 'all') return true;
+          if (activeEra === 'Conquista') return c.era.includes('Conquista') || c.era.includes('Prehispánica');
+          if (activeEra === 'Siglo XX') return c.era.includes('XX') || c.era.includes('XXI');
+          return c.era.includes(activeEra);
+        });
+
+        grid.innerHTML = list.map((c) => {
+          const initials = c.name.split(' ').filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+          const cropClass = (c.id === 'codazzi' || c.id === 'mosquera') ? 'object-center' : 'object-top';
+          let visual = '';
+
+          if (c.image) {
+            visual = `
+              <div class="portrait-frame h-60 cursor-pointer" data-lightbox data-title="${c.name} (${c.years})" data-caption="${c.role}. ${c.license || ''}">
+                <img src="${c.image}" alt="${c.name}" class="w-full h-full object-cover ${cropClass}">
+              </div>
+            `;
+          } else if (c.approxImage && (showAllApprox || revealedSet.has(c.id))) {
+            visual = `
+              <div class="portrait-frame h-60 relative group">
+                <img src="${c.approxImage}" alt="Recreación aproximada de ${c.name}" class="w-full h-full object-cover object-top cursor-pointer" data-lightbox data-title="${c.name} — Recreación histórica aproximada" data-caption="${c.approxNote || ''}">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-tinta-900/85 text-oro-300 border border-oro-400/60 text-[10px] font-mono font-bold pointer-events-none">
+                  Recreación aproximada (no es retrato de época)
+                </span>
+                <button type="button" data-hide-approx="${c.id}" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-tinta-900/80 hover:bg-tinta-900 text-pergamino-100 text-[10.5px] font-semibold border border-pergamino-300/30">
+                  Ocultar
+                </button>
+              </div>
+            `;
+          } else {
+            visual = fallbackEmblemSVG(c, initials);
+          }
+
+          const badge = c.sourceType === 'cartilla'
+            ? '<span class="badge-cartilla">Cartillas</span>'
+            : c.sourceType === 'complemento'
+            ? '<span class="badge-complemento">Complemento</span>'
+            : '<span class="badge-archivo">Cartillas + Archivo</span>';
+
+          return `
+            <article class="card-editorial rounded-3xl bg-pergamino-50 border border-pergamino-300 overflow-hidden shadow-sm flex flex-col">
+              ${visual}
+              <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[10.5px] font-bold text-tinta-500">${c.years}</span>
+                    ${badge}
+                  </div>
+                  <h3 class="font-serif text-lg font-bold text-tinta-900 leading-snug">${c.name}</h3>
+                  <div class="text-xs font-semibold text-cafetal-700">${c.role}</div>
+                  <p class="text-xs text-tinta-700 leading-relaxed">${c.bio}</p>
+                </div>
+                <blockquote class="text-[11.5px] italic text-tinta-600 bg-pergamino-100/90 p-3 rounded-xl border-l-2 border-oro-500">
+                  ${c.quote}
+                </blockquote>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      grid.addEventListener('click', (e) => {
+        const rev = e.target.closest('[data-reveal-approx]');
+        if (rev) {
+          revealedSet.add(rev.getAttribute('data-reveal-approx'));
+          renderChars();
+          return;
+        }
+        const hid = e.target.closest('[data-hide-approx]');
+        if (hid) {
+          const id = hid.getAttribute('data-hide-approx');
+          revealedSet.delete(id);
+          if (showAllApprox) {
+            showAllApprox = false;
+            toggleAllBtn.textContent = '👁️ Mostrar recreaciones aproximadas';
+          }
+          renderChars();
+        }
+      });
+
+      toggleAllBtn.addEventListener('click', () => {
+        showAllApprox = !showAllApprox;
+        if (!showAllApprox) revealedSet.clear();
+        toggleAllBtn.textContent = showAllApprox
+          ? '🙈 Ocultar recreaciones aproximadas'
+          : '👁️ Mostrar recreaciones aproximadas';
+        renderChars();
+      });
+
+      filterBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          activeEra = b.getAttribute('data-era');
+          filterBtns.forEach((x) => x.classList.toggle('active', x === b));
+          renderChars();
+        });
+      });
+      renderChars();
+
+      // Diccionario de la Época filtrable por texto y por época
+      const gGrid = document.getElementById('glossary-grid');
+      const gSearch = document.getElementById('glossary-search');
+      const gEraBtns = document.querySelectorAll('#glossary-era-filters button');
+      let activeGEra = 'all';
+
+      function renderGlossary() {
+        const q = (gSearch.value || '').trim().toLowerCase();
+        const items = data.glossary.filter((g) => {
+          if (activeGEra !== 'all' && !(g.era || '').includes(activeGEra)) return false;
+          if (q && !`${g.term} ${(g.aliases || []).join(' ')} ${g.origin} ${g.meaning}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        gGrid.innerHTML = items.map((g) => `
+          <div class="p-4 rounded-2xl bg-pergamino-100/80 border border-pergamino-300 hover:border-oro-400 transition-colors">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-mono text-[10px] font-bold uppercase text-cafetal-700">${g.origin}</span>
+              <span class="font-mono text-[9.5px] text-tinta-500">${g.era || ''}</span>
+            </div>
+            <h3 class="font-serif font-bold text-base text-tinta-900 mt-1">${g.term}</h3>
+            <p class="text-xs text-tinta-700 leading-relaxed mt-1.5">${g.meaning}</p>
+          </div>
+        `).join('') || `<div class="col-span-full text-center py-6 text-sm text-tinta-500">No se encontraron términos para "${q}".</div>`;
+      }
+
+      gEraBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          activeGEra = b.getAttribute('data-gera');
+          gEraBtns.forEach((x) => x.classList.toggle('active', x === b));
+          renderGlossary();
+        });
+      });
+      gSearch.addEventListener('input', renderGlossary);
+      renderGlossary();
+
+      // Cartillas descargables
+      const dlGrid = document.getElementById('archive-cartillas-grid');
+      if (dlGrid && data.cartillas) {
+        dlGrid.innerHTML = data.cartillas.map((c) => `
+          <div class="p-5 rounded-2xl bg-pergamino-100/90 border border-pergamino-300 flex flex-col justify-between gap-4 card-editorial">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="badge-cartilla">${c.grade}</span>
+                <span class="font-mono text-xs text-tinta-500">${c.pages} · ${c.size}</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-tinta-900 mt-1">${c.title}</h3>
+              <p class="text-xs text-tinta-700 leading-relaxed">${c.subtitle}</p>
+            </div>
+            <div class="flex items-center gap-2 pt-3 border-t border-pergamino-200">
+              <a href="${c.file}" download class="flex-1 text-center px-3.5 py-2 rounded-xl bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 text-xs font-bold transition-colors">⬇ Descargar PDF</a>
+              <a href="${c.file}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-pergamino-50 hover:bg-oro-50 text-tinta-800 border border-pergamino-300 text-xs font-semibold">Abrir</a>
+              <a href="${c.chapterHref}" class="px-3 py-2 rounded-xl bg-oro-100 hover:bg-oro-200 text-oro-900 text-xs font-semibold">Capítulo</a>
+            </div>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gran Línea del Tiempo y Gráficos Históricos — Anserma Histórica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='20' fill='%23fff'/%3E%3Crect y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='12' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='24' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='36' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='48' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body data-page="cronologia" class="font-sans text-tinta-800 antialiased">
+  <div id="site-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+    <!-- CABECERA -->
+    <section class="rounded-3xl bg-gradient-to-br from-oro-50 via-pergamino-50 to-niebla-100 border border-oro-300/80 p-7 sm:p-11 shadow-editorial">
+      <div class="max-w-4xl space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-cartilla">Cronología Panorámica · 10.000 a.C. – 2026</span>
+          <span class="badge-complemento">Gráficos SVG Dinámicos</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-extrabold text-tinta-900 leading-tight">
+          Gran Línea del Tiempo y <span class="text-cafetal-700">Visualización Histórica</span>
+        </h1>
+        <p class="text-base sm:text-lg text-tinta-700 leading-relaxed">
+          Explora de un vistazo la curva demográfica de cinco siglos, los cambios de nombre y jurisdicción de Anserma y nuestra línea cronológica interactiva con filtros por temática y procedencia documental.
+        </p>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 1: CURVA DEMOGRÁFICA DE LARGA DURACIÓN (1539–2026) -->
+    <section class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-9 shadow-editorial space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <span class="badge-archivo">Gráfico Interactivo SVG · 5 Siglos de Población</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Caída, resistencia y renacimiento poblacional (1539–2026)</h2>
+        </div>
+        <p class="text-xs text-tinta-600 max-w-sm">Haz clic en cualquier barra para leer el contexto histórico detrás de cada cifra.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <svg id="long-demo-svg" viewBox="0 0 700 300" class="w-full h-auto rounded-2xl bg-pergamino-100 border border-pergamino-300" role="group" aria-label="Gráfico interactivo de la población de Anserma de 1539 a 2026">
+            <!-- Rellenado dinámicamente -->
+          </svg>
+        </div>
+        <div class="lg:col-span-4">
+          <div id="long-demo-panel" class="p-6 rounded-2xl bg-oro-50/90 border border-oro-300 space-y-2.5">
+            <!-- Rellenado dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 2: EVOLUCIÓN DE NOMBRES Y JURISDICCIONES -->
+    <section class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-9 shadow-sm reveal space-y-6">
+      <div>
+        <span class="badge-cartilla">Identidad Jurídica e Histórica</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tinta-900 mt-2">Los seis nombres y seis jurisdicciones de Anserma</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <div class="p-4 rounded-2xl bg-cafetal-50 border border-cafetal-200">
+          <div class="font-mono text-[11px] font-bold text-cafetal-800">Hasta 1536</div>
+          <div class="font-serif font-bold text-base text-tinta-900 mt-1">Humbra / Umbra</div>
+          <div class="text-[11px] text-tinta-600 mt-1">Nación indígena soberana (14 parcialidades).</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-arcilla-50 border border-arcilla-200">
+          <div class="font-mono text-[11px] font-bold text-arcilla-800">15 ago 1539</div>
+          <div class="font-serif font-bold text-base text-tinta-900 mt-1">Santa Ana de los Caballeros</div>
+          <div class="text-[11px] text-tinta-600 mt-1">Fundada por Robledo (Virreinato del Perú).</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-oro-50 border border-oro-300">
+          <div class="font-mono text-[11px] font-bold text-oro-800">1540 – 1541</div>
+          <div class="font-serif font-bold text-base text-tinta-900 mt-1">San Juan / Villa de Ancerma</div>
+          <div class="text-[11px] text-tinta-600 mt-1">Andagoya (1540) y Belalcázar (1541, Popayán).</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-niebla-50 border border-niebla-300">
+          <div class="font-mono text-[11px] font-bold text-niebla-800">1722 – 1882</div>
+          <div class="font-serif font-bold text-base text-tinta-900 mt-1">Anserma Viejo</div>
+          <div class="text-[11px] text-tinta-600 mt-1">Traslado a Ansermanuevo; Gran Colombia / Cauca.</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-pergamino-100 border border-pergamino-300">
+          <div class="font-mono text-[11px] font-bold text-tinta-800">7 dic 1882</div>
+          <div class="font-serif font-bold text-base text-tinta-900 mt-1">Municipio de Anserma Viejo</div>
+          <div class="text-[11px] text-tinta-600 mt-1">Refundación en el Estado Soberano del Cauca.</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-cafetal-700 text-pergamino-50 border border-cafetal-800">
+          <div class="font-mono text-[11px] font-bold text-oro-300">1905 – 2026</div>
+          <div class="font-serif font-bold text-base text-pergamino-50 mt-1">Anserma, Caldas</div>
+          <div class="text-[11px] text-pergamino-200 mt-1">«La Abuela de Caldas» · Patrimonio UNESCO 2011.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAN LÍNEA DEL TIEMPO INTERACTIVA CON FILTROS -->
+    <section class="space-y-6">
+      <div class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-1.5" id="tl-category-filters">
+            <button type="button" data-cat="all" class="tab-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Todos</button>
+            <button type="button" data-cat="Indígena y Umbra" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Indígena y Umbra</button>
+            <button type="button" data-cat="Conquista y España" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Conquista y España</button>
+            <button type="button" data-cat="Colonia y Afro" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Colonia y Afro</button>
+            <button type="button" data-cat="Municipios Vecinos" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Municipios Vecinos</button>
+            <button type="button" data-cat="República y Guerras" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">República y Guerras</button>
+            <button type="button" data-cat="Modernidad y Café" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">Modernidad y Café</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="tl-source-filter" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-pergamino-100 border border-pergamino-300 text-tinta-800 focus:outline-none">
+              <option value="all">Todas las fuentes</option>
+              <option value="cartilla">Crónica de las Cartillas</option>
+              <option value="complemento">Solo Archivo Complementario</option>
+              <option value="ambas">Cartillas + Archivo Ampliado</option>
+            </select>
+            <input id="tl-search" type="text" placeholder="Buscar palabra..." class="px-3.5 py-1.5 rounded-xl text-xs bg-pergamino-100 border border-pergamino-300 text-tinta-900 placeholder-tinta-400 focus:outline-none focus:border-cafetal-600">
+          </div>
+        </div>
+
+        <!-- FILTRO DE RANGO ENTRE DOS AÑOS POSIBLES + SLIDER HORIZONTAL -->
+        <div class="pt-4 border-t border-pergamino-200 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-mono font-bold uppercase tracking-wider text-cafetal-700">Rango de años:</span>
+              <label class="inline-flex items-center gap-1.5">
+                <span class="text-tinta-500">Desde</span>
+                <select id="tl-year-from" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-pergamino-100 border border-pergamino-300 text-tinta-900 focus:outline-none"></select>
+              </label>
+              <span class="text-tinta-400">&rarr;</span>
+              <label class="inline-flex items-center gap-1.5">
+                <span class="text-tinta-500">Hasta</span>
+                <select id="tl-year-to" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-pergamino-100 border border-pergamino-300 text-tinta-900 focus:outline-none"></select>
+              </label>
+            </div>
+            <button id="tl-reset-range" type="button" class="self-start sm:self-auto px-3 py-1 rounded-lg text-[11px] font-semibold bg-pergamino-200 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors">
+              Restablecer rango completo
+            </button>
+          </div>
+
+          <div class="dual-range-wrap">
+            <div class="dual-range-track"></div>
+            <div id="tl-range-fill" class="dual-range-fill"></div>
+            <input id="tl-slider-from" type="range" min="0" max="10" value="0" step="1" aria-label="Año inicial" class="dual-range-input">
+            <input id="tl-slider-to" type="range" min="0" max="10" value="10" step="1" aria-label="Año final" class="dual-range-input">
+          </div>
+          <div class="flex items-center justify-between font-mono text-[10px] text-tinta-500">
+            <span id="tl-tick-min">~10.000 a.C.</span>
+            <span>Arrastra los dos puntos para acotar la época</span>
+            <span id="tl-tick-max">2026</span>
+          </div>
+        </div>
+
+        <div class="text-xs text-tinta-500 flex flex-wrap items-center justify-between gap-3 pt-1">
+          <span id="tl-count-label">Mostrando hitos históricos</span>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cafetal-50 border border-cafetal-200 text-cafetal-800 font-semibold cursor-pointer select-none">
+            <input id="tl-parallel-toggle" type="checkbox" checked class="accent-cafetal-700 w-3.5 h-3.5">
+            <span>🌍 Modo Comparativo: Anserma · Colombia · El Mundo</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- SLIDER DE TIMELINE HORIZONTAL FLOTANTE (STICKY BAJO CABECERA) Y CONTRAÍBLE -->
+      <div id="horizontal-timeline-bar" class="sticky top-[68px] z-30 rounded-2xl bg-pergamino-50/95 backdrop-blur-md border border-oro-300/80 p-3.5 sm:p-4 shadow-editorial transition-all space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-oro-100 text-oro-900 border border-oro-300">Timeline Horizontal</span>
+            <h3 class="font-serif text-sm sm:text-base font-bold text-tinta-900">Desliza para saltar rápido a un hito</h3>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="htl-prev" type="button" class="w-8 h-8 rounded-xl bg-pergamino-200 hover:bg-oro-100 text-tinta-900 font-bold text-sm flex items-center justify-center border border-pergamino-300" aria-label="Desplazar izquierda">&larr;</button>
+            <button id="htl-next" type="button" class="w-8 h-8 rounded-xl bg-pergamino-200 hover:bg-oro-100 text-tinta-900 font-bold text-sm flex items-center justify-center border border-pergamino-300" aria-label="Desplazar derecha">&rarr;</button>
+            <button id="htl-collapse-btn" type="button" class="px-2.5 h-8 rounded-xl bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 text-[11px] font-bold flex items-center gap-1 transition-colors" aria-expanded="true">
+              <span>▲ Contraer</span>
+            </button>
+          </div>
+        </div>
+        <div id="horizontal-timeline-strip" class="htimeline-strip flex gap-3 overflow-x-auto pb-1.5 pt-0.5 snap-x">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+
+      <!-- Contenedor vertical de la línea del tiempo -->
+      <div class="relative pl-6 sm:pl-10">
+        <div class="absolute left-2.5 sm:left-4 top-0 bottom-0 w-1 rounded-full timeline-spine"></div>
+        <div id="master-timeline-list" class="space-y-4">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data-historia.js"></script>
+  <script src="assets/js/data-cronologia-media.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const data = window.ANSERMA_DATA;
+      if (!data) return;
+
+      // 1. Render Gráfico Demográfico de Larga Duración
+      const svg = document.getElementById('long-demo-svg');
+      const panel = document.getElementById('long-demo-panel');
+      const demo = data.demographics;
+      const maxVal = 42000;
+      const baseLine = 240;
+      const topPad = 36;
+      const chartH = baseLine - topPad;
+
+      let barsHTML = `
+        <g stroke="#D4B98C" stroke-width="1" stroke-dasharray="4 4" opacity="0.55">
+          <line x1="58" y1="${topPad}" x2="675" y2="${topPad}"/>
+          <line x1="58" y1="${topPad + chartH * 0.5}" x2="675" y2="${topPad + chartH * 0.5}"/>
+          <line x1="58" y1="${baseLine}" x2="675" y2="${baseLine}"/>
+        </g>
+        <g font-family="JetBrains Mono" font-size="9.5" fill="#5C4230" text-anchor="end">
+          <text x="50" y="${topPad + 4}">40k</text>
+          <text x="50" y="${topPad + chartH * 0.5 + 4}">20k</text>
+          <text x="50" y="${baseLine + 4}">0</text>
+        </g>
+      `;
+
+      const barW = 44;
+      const gap = 22;
+      const startX = 72;
+
+      const shortLabels = ['Humbra', 'T. López', 'Chaparro', 'Tabuya', 'Censo', 'Municipio', 'Centenario', 'IV Cent.', 'Hoy DANE'];
+      demo.forEach((d, idx) => {
+        const x = startX + idx * (barW + gap);
+        const h = Math.max(6, Math.round((d.total / maxVal) * chartH));
+        const y = baseLine - h;
+        const fill = idx === 0 ? '#C88D22' : idx <= 4 ? '#A53F28' : '#1B6348';
+        barsHTML += `
+          <g class="map-hotspot ${idx === 0 ? 'active' : ''}" data-bidx="${idx}" role="button" tabindex="0" aria-label="${d.year}: ${d.total.toLocaleString('es-CO')} habitantes (${d.label})">
+            <rect x="${x}" y="${topPad}" width="${barW}" height="${chartH + 34}" fill="transparent"/>
+            <rect class="demo-bar-rect" x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${fill}" opacity="0.88"/>
+            <text x="${x + barW / 2}" y="${y - 7}" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#22160F">${d.total >= 1000 ? (d.total / 1000).toFixed(1).replace('.0','') + 'k' : d.total}</text>
+            <text x="${x + barW / 2}" y="${baseLine + 16}" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#453022">${d.year}</text>
+            <text x="${x + barW / 2}" y="${baseLine + 30}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="8.5" fill="#745741">${shortLabels[idx] || d.label}</text>
+          </g>
+        `;
+      });
+      svg.innerHTML = barsHTML;
+
+      function selectBar(i) {
+        const d = demo[i];
+        svg.querySelectorAll('.map-hotspot').forEach((g, idx) => g.classList.toggle('active', idx === i));
+        panel.innerHTML = `
+          <span class="font-mono text-xs font-bold text-oro-800">${d.year} · ${d.label.toUpperCase()}</span>
+          <div class="font-serif text-3xl font-extrabold text-tinta-900">${d.total.toLocaleString('es-CO')} hab.</div>
+          <p class="text-sm text-tinta-700 leading-relaxed">${d.note}</p>
+          <div class="pt-3 border-t border-oro-300/70 text-[11px] text-tinta-500">
+            Nota: Cifras de 1539–1627 corresponden a la jurisdicción provincial; 1793–2026 al municipio/caserío de Anserma.
+          </div>
+        `;
+      }
+      svg.querySelectorAll('.map-hotspot').forEach((g) => {
+        const activate = () => selectBar(parseInt(g.getAttribute('data-bidx'), 10));
+        g.addEventListener('click', activate);
+        g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+      });
+      selectBar(0);
+
+      // 2. Render Línea del Tiempo Filtrable + Rango entre Dos Años Posibles + Timeline Horizontal
+      let activeCat = 'all';
+      const list = document.getElementById('master-timeline-list');
+      const hStrip = document.getElementById('horizontal-timeline-strip');
+      const countLbl = document.getElementById('tl-count-label');
+      const srcSel = document.getElementById('tl-source-filter');
+      const searchInp = document.getElementById('tl-search');
+      const catBtns = document.querySelectorAll('#tl-category-filters button');
+
+      const yearFromSel = document.getElementById('tl-year-from');
+      const yearToSel = document.getElementById('tl-year-to');
+      const sliderFrom = document.getElementById('tl-slider-from');
+      const sliderTo = document.getElementById('tl-slider-to');
+      const rangeFill = document.getElementById('tl-range-fill');
+      const resetRangeBtn = document.getElementById('tl-reset-range');
+      const tickMin = document.getElementById('tl-tick-min');
+      const tickMax = document.getElementById('tl-tick-max');
+      const htlPrev = document.getElementById('htl-prev');
+      const htlNext = document.getElementById('htl-next');
+      const htlCollapseBtn = document.getElementById('htl-collapse-btn');
+      const parallelToggle = document.getElementById('tl-parallel-toggle');
+
+      if (htlCollapseBtn && hStrip) {
+        htlCollapseBtn.addEventListener('click', () => {
+          const isHidden = hStrip.classList.toggle('hidden');
+          htlCollapseBtn.setAttribute('aria-expanded', String(!isHidden));
+          htlCollapseBtn.innerHTML = isHidden ? '<span>▼ Expandir</span>' : '<span>▲ Contraer</span>';
+          if (htlPrev) htlPrev.classList.toggle('hidden', isHidden);
+          if (htlNext) htlNext.classList.toggle('hidden', isHidden);
+        });
+      }
+
+      // Años posibles únicos ordenados cronológicamente
+      const sortedEvents = [...data.timeline].sort((a, b) => a.sortYear - b.sortYear);
+      const possibleYears = [];
+      const seenSort = new Set();
+      sortedEvents.forEach((ev) => {
+        if (!seenSort.has(ev.sortYear)) {
+          seenSort.add(ev.sortYear);
+          possibleYears.push({ label: ev.year, sortYear: ev.sortYear });
+        }
+      });
+
+      const maxIdx = Math.max(0, possibleYears.length - 1);
+      sliderFrom.max = maxIdx;
+      sliderTo.max = maxIdx;
+      sliderFrom.value = 0;
+      sliderTo.value = maxIdx;
+      if (tickMin && possibleYears[0]) tickMin.textContent = possibleYears[0].label;
+      if (tickMax && possibleYears[maxIdx]) tickMax.textContent = possibleYears[maxIdx].label;
+
+      const optionsHTML = possibleYears.map((y, idx) => `<option value="${idx}">${y.label}</option>`).join('');
+      yearFromSel.innerHTML = optionsHTML;
+      yearToSel.innerHTML = optionsHTML;
+      yearFromSel.value = '0';
+      yearToSel.value = String(maxIdx);
+
+      let fromIdx = 0;
+      let toIdx = maxIdx;
+
+      function syncRangeUI() {
+        sliderFrom.value = fromIdx;
+        sliderTo.value = toIdx;
+        yearFromSel.value = String(fromIdx);
+        yearToSel.value = String(toIdx);
+        const leftPct = maxIdx > 0 ? (fromIdx / maxIdx) * 100 : 0;
+        const rightPct = maxIdx > 0 ? (toIdx / maxIdx) * 100 : 100;
+        rangeFill.style.left = leftPct + '%';
+        rangeFill.style.width = Math.max(0, rightPct - leftPct) + '%';
+      }
+
+      function sourceBadge(type) {
+        if (type === 'cartilla') return '<span class="badge-cartilla">Cartillas Originales</span>';
+        if (type === 'complemento') return '<span class="badge-complemento">Archivo Complementario</span>';
+        return '<span class="badge-archivo">Cartillas + Archivo</span>';
+      }
+
+      function renderTimeline() {
+        syncRangeUI();
+        const src = srcSel.value;
+        const q = searchInp.value.trim().toLowerCase();
+        const minSort = possibleYears[fromIdx] ? possibleYears[fromIdx].sortYear : -Infinity;
+        const maxSort = possibleYears[toIdx] ? possibleYears[toIdx].sortYear : Infinity;
+
+        const filtered = sortedEvents.filter((ev) => {
+          if (ev.sortYear < minSort || ev.sortYear > maxSort) return false;
+          if (activeCat !== 'all' && ev.category !== activeCat) return false;
+          if (src !== 'all' && ev.sourceType !== src) return false;
+          if (q && !`${ev.year} ${ev.title} ${ev.summary} ${ev.category}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const rangeText = `${possibleYears[fromIdx].label} → ${possibleYears[toIdx].label}`;
+        countLbl.textContent = `Mostrando ${filtered.length} de ${sortedEvents.length} hitos históricos (${rangeText})`;
+
+        if (!filtered.length) {
+          const emptyHTML = `
+            <div class="p-8 rounded-2xl bg-pergamino-50 border border-pergamino-300 text-center space-y-3">
+              <div class="font-serif text-lg font-bold text-tinta-900">Sin hitos históricos en este rango</div>
+              <p class="text-xs sm:text-sm text-tinta-600">No hay registros entre <strong>${possibleYears[fromIdx].label}</strong> y <strong>${possibleYears[toIdx].label}</strong> para los filtros seleccionados.</p>
+              <button type="button" id="tl-empty-reset" class="px-4 py-2 rounded-xl bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 text-xs font-bold transition-colors">Ver todos los hitos</button>
+            </div>
+          `;
+          list.innerHTML = emptyHTML;
+          hStrip.innerHTML = `<div class="w-full py-6 text-center text-xs text-tinta-500">Sin hitos históricos para mostrar en el timeline horizontal.</div>`;
+          const er = document.getElementById('tl-empty-reset');
+          if (er) {
+            er.addEventListener('click', () => {
+              activeCat = 'all';
+              catBtns.forEach((x) => x.classList.toggle('active', x.getAttribute('data-cat') === 'all'));
+              srcSel.value = 'all';
+              searchInp.value = '';
+              fromIdx = 0;
+              toIdx = maxIdx;
+              renderTimeline();
+            });
+          }
+          return;
+        }
+
+        // Render Timeline Horizontal
+        hStrip.innerHTML = filtered.map((ev, i) => `
+          <button type="button" data-jump-idx="${i}" class="snap-start shrink-0 w-64 text-left p-3.5 rounded-2xl bg-pergamino-100/90 hover:bg-oro-50 border border-pergamino-300 hover:border-oro-400 transition-all flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-mono text-xs font-extrabold text-arcilla-700">${ev.year}</span>
+                <span class="text-[10px] font-semibold text-cafetal-700 truncate">${ev.category}</span>
+              </div>
+              <div class="font-serif font-bold text-sm text-tinta-900 mt-1 line-clamp-2">${ev.title}</div>
+            </div>
+            <div class="text-[11px] text-tinta-600 line-clamp-2">${ev.summary}</div>
+          </button>
+        `).join('');
+
+        // Render Timeline Vertical (con miniaturas clicables + 3 carriles paralelos)
+        const showParallel = !parallelToggle || parallelToggle.checked;
+        const MEDIA = window.ANSERMA_TIMELINE_MEDIA || {};
+
+        function escAttr(str) {
+          return String(str || '').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        }
+
+        function renderThumb(imgObj, sizeCls) {
+          if (!imgObj || !imgObj.src) return '';
+          return `
+            <button type="button" data-lightbox data-title="${escAttr(imgObj.title)}" data-caption="${escAttr(imgObj.caption)}"
+              class="group relative ${sizeCls} rounded-xl overflow-hidden border border-pergamino-300 hover:border-oro-500 bg-pergamino-100 shrink-0 shadow-sm transition-all cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-oro-500"
+              title="Clic para ampliar: ${escAttr(imgObj.title)}">
+              <img src="${imgObj.src}" alt="${escAttr(imgObj.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+              <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-tinta-900/75 text-pergamino-50 text-[9px] flex items-center justify-center opacity-85 group-hover:opacity-100" aria-hidden="true">🔍</span>
+            </button>
+          `;
+        }
+
+        list.innerHTML = filtered.map((ev, i) => {
+          const media = MEDIA[String(ev.sortYear)] || {};
+          const mainImgs = Array.isArray(media.imgs) ? media.imgs : [];
+          return `
+          <article id="tl-card-${i}" style="scroll-margin-top: 240px;" class="relative rounded-2xl bg-pergamino-50 border border-pergamino-300 p-5 shadow-sm hover:border-oro-400 transition-colors">
+            <span class="absolute -left-[1.45rem] sm:-left-[2.15rem] top-6 w-3.5 h-3.5 rounded-full bg-oro-500 border-2 border-pergamino-50 shadow"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-sm font-extrabold text-arcilla-700 bg-arcilla-50 px-2.5 py-0.5 rounded-lg border border-arcilla-200">${ev.year}</span>
+                <span class="text-xs font-semibold text-cafetal-800 bg-cafetal-50 px-2.5 py-0.5 rounded-lg border border-cafetal-200">${ev.category}</span>
+              </div>
+              ${sourceBadge(ev.sourceType)}
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-tinta-900">${ev.title}</h3>
+                <p class="text-xs sm:text-sm text-tinta-700 leading-relaxed mt-1.5">${ev.summary}</p>
+              </div>
+              ${mainImgs.length ? `
+                <div class="flex items-center gap-2 shrink-0">
+                  ${mainImgs.map((im) => renderThumb(im, 'w-20 h-16 sm:w-24 sm:h-[72px]')).join('')}
+                </div>
+              ` : ''}
+            </div>
+            ${showParallel && (ev.colombia || ev.mundo) ? `
+              <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-pergamino-200">
+                ${ev.colombia ? `
+                  <div class="p-3 rounded-xl bg-cafetal-50/80 border border-cafetal-200 flex items-start gap-3">
+                    ${renderThumb(media.colombiaImg, 'w-14 h-14')}
+                    <div class="min-w-0 flex-1">
+                      <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-cafetal-800">🇨🇴 Mientras tanto en Colombia</div>
+                      <p class="text-xs text-tinta-700 mt-1 leading-relaxed">${ev.colombia}</p>
+                    </div>
+                  </div>
+                ` : ''}
+                ${ev.mundo ? `
+                  <div class="p-3 rounded-xl bg-niebla-50 border border-niebla-200 flex items-start gap-3">
+                    ${renderThumb(media.mundoImg, 'w-14 h-14')}
+                    <div class="min-w-0 flex-1">
+                      <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-niebla-800">🌍 Mientras tanto en el Mundo</div>
+                      <p class="text-xs text-tinta-700 mt-1 leading-relaxed">${ev.mundo}</p>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+            <div class="mt-3 pt-2.5 border-t border-pergamino-200 flex items-center justify-between gap-2">
+              <span class="text-[10.5px] font-mono text-tinta-500">💡 Clic en cualquier miniatura para ampliar</span>
+              <a href="${ev.page}" class="text-xs font-semibold text-cafetal-700 hover:underline">Leer en contexto del capítulo &rarr;</a>
+            </div>
+          </article>
+        `;
+        }).join('');
+
+        hStrip.querySelectorAll('[data-jump-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById('tl-card-' + btn.getAttribute('data-jump-idx'));
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              target.classList.add('border-oro-500');
+              setTimeout(() => target.classList.remove('border-oro-500'), 1400);
+            }
+          });
+        });
+      }
+
+      sliderFrom.addEventListener('input', () => {
+        fromIdx = parseInt(sliderFrom.value, 10);
+        if (fromIdx > toIdx) toIdx = fromIdx;
+        renderTimeline();
+      });
+      sliderTo.addEventListener('input', () => {
+        toIdx = parseInt(sliderTo.value, 10);
+        if (toIdx < fromIdx) fromIdx = toIdx;
+        renderTimeline();
+      });
+      yearFromSel.addEventListener('change', () => {
+        fromIdx = parseInt(yearFromSel.value, 10);
+        if (fromIdx > toIdx) toIdx = fromIdx;
+        renderTimeline();
+      });
+      yearToSel.addEventListener('change', () => {
+        toIdx = parseInt(yearToSel.value, 10);
+        if (toIdx < fromIdx) fromIdx = toIdx;
+        renderTimeline();
+      });
+      resetRangeBtn.addEventListener('click', () => {
+        fromIdx = 0;
+        toIdx = maxIdx;
+        renderTimeline();
+      });
+      if (htlPrev) htlPrev.addEventListener('click', () => hStrip.scrollBy({ left: -320, behavior: 'smooth' }));
+      if (htlNext) htlNext.addEventListener('click', () => hStrip.scrollBy({ left: 320, behavior: 'smooth' }));
+
+      catBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          activeCat = b.getAttribute('data-cat');
+          catBtns.forEach((x) => x.classList.toggle('active', x === b));
+          renderTimeline();
+        });
+      });
+      srcSel.addEventListener('change', renderTimeline);
+      searchInp.addEventListener('input', renderTimeline);
+      if (parallelToggle) parallelToggle.addEventListener('change', renderTimeline);
+      renderTimeline();
+    });
+  </script>
+</body>
+</html>

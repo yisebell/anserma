@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Satelital, Relieve y Municipios Hermanos — Anserma Histórica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='20' fill='%23fff'/%3E%3Crect y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='12' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='24' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3Crect x='36' y='20' width='12' height='20' fill='%23C53B2B'/%3E%3Crect x='48' y='20' width='12' height='20' fill='%23ECC95C'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body data-page="atlas" class="font-sans text-tinta-800 antialiased">
+  <div id="site-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+    <!-- CABECERA -->
+    <section class="rounded-3xl bg-gradient-to-br from-cafetal-800 via-cafetal-900 to-tinta-900 text-pergamino-100 border border-oro-500/40 p-7 sm:p-11 shadow-editorial">
+      <div class="max-w-4xl space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-oro-400 text-tinta-900">Satelital Real + Relieve + Vista de Época</span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-cafetal-700 text-pergamino-100 border border-cafetal-500">5 Capas Históricas · Coordenadas Reales</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-extrabold text-pergamino-50 leading-tight">
+          Atlas Satelital de Anserma y <span class="text-oro-300">Municipios Hermanos</span>
+        </h1>
+        <p class="text-base sm:text-lg text-pergamino-200/90 leading-relaxed">
+          Ubícate sobre la <strong>vista satelital y el relieve topográfico actual</strong> de Anserma (1.790 m s. n. m.), o activa la <strong>Vista Satelital de la Época</strong> para imaginar cómo se veía el territorio en tiempos Umbra, de la Conquista, la Colonia o el siglo XIX. Usa los controles en la esquina del mapa para cambiar vistas, acercar o poner pantalla completa.
+        </p>
+      </div>
+    </section>
+
+    <!-- ATLAS INTERACTIVO CON MAPA SATELITAL, RELIEVE Y VISTA DE ÉPOCA -->
+    <section class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-5 sm:p-8 shadow-editorial space-y-5">
+      <!-- Selector de las 5 épocas históricas -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-atlas-layer="umbra" class="tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">1. Territorio Umbra</button>
+        <button type="button" data-atlas-layer="conquista" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">2. Conquista (1535–1546)</button>
+        <button type="button" data-atlas-layer="colonia" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">3. Colonia y 1722</button>
+        <button type="button" data-atlas-layer="siglo19" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">4. Siglo XIX y 1905</button>
+        <button type="button" data-atlas-layer="moderno" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-pergamino-300 bg-pergamino-100 text-tinta-800">5. Occidente 2026</button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-pergamino-100/90 border border-pergamino-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 id="atlas-layer-title" class="font-serif text-lg sm:text-xl font-bold text-tinta-900">Capa I · Territorio Umbra</h2>
+          <p id="atlas-layer-summary" class="text-xs sm:text-sm text-tinta-600 mt-0.5"></p>
+        </div>
+        <span id="atlas-layer-badge" class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-oro-100 text-oro-900 border border-oro-300"></span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- CONTENEDOR DEL MAPA SATELITAL CON CONTROLES FLOTANTES EN LAS ESQUINAS -->
+        <div class="lg:col-span-8">
+          <div id="atlas-map-shell" class="relative rounded-2xl overflow-hidden border-2 border-pergamino-300 shadow-editorial bg-tinta-900">
+            <!-- Mapa Leaflet real -->
+            <div id="anserma-leaflet-map" class="w-full h-[520px] sm:h-[580px] z-10"></div>
+
+            <!-- RADAR DE UBICACIÓN EN COLOMBIA (ESQUINA SUPERIOR IZQUIERDA) -->
+            <div id="atlas-radar-card" class="atlas-radar-card absolute top-3 left-3 z-[400] rounded-2xl border shadow-xl overflow-hidden transition-all">
+              <div class="atlas-radar-header flex items-center justify-between gap-2 px-2.5 py-1.5 border-b">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="radar-status-dot shrink-0"></span>
+                  <span class="font-mono text-[9.5px] font-bold uppercase tracking-wider truncate">Radar · Colombia</span>
+                </div>
+                <button id="atlas-radar-toggle" type="button" class="atlas-radar-btn w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold leading-none transition-colors" title="Contraer o expandir radar" aria-expanded="true">&minus;</button>
+              </div>
+              <div id="atlas-radar-body" class="atlas-radar-body">
+                <div class="relative">
+                  <div id="atlas-colombia-radar" class="atlas-radar-map"></div>
+                  <div class="radar-crosshair pointer-events-none" aria-hidden="true"></div>
+                </div>
+                <div class="atlas-radar-footer px-2.5 py-1.5 border-t flex items-center justify-between gap-1.5">
+                  <span id="atlas-radar-caption" class="font-mono text-[9.5px] font-semibold truncate">Anserma · Caldas</span>
+                  <span class="font-mono text-[8.5px] opacity-75 shrink-0">Eje Cafetero</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Banner inferior izquierdo para la Simulación Satelital de Época -->
+            <div id="atlas-sim-banner" class="hidden absolute bottom-10 left-3 right-16 max-w-md z-[400] px-3.5 py-2 rounded-xl bg-tinta-900/85 text-oro-200 border border-oro-500/50 text-[11px] font-medium backdrop-blur-sm pointer-events-none">
+            </div>
+
+            <!-- CONTROLES FLOTANTES EN LA ESQUINA SUPERIOR DERECHA -->
+            <div class="absolute top-3 right-3 z-[400] w-52 rounded-2xl bg-pergamino-50/95 backdrop-blur-md border border-pergamino-300 shadow-xl p-2.5 space-y-2.5">
+              <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-tinta-600 px-1">Vista del Mapa</div>
+              <div class="grid grid-cols-1 gap-1">
+                <button type="button" data-basemap="satellite" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-left border border-pergamino-300 bg-cafetal-700 text-pergamino-50 transition-colors">🛰️ Satelital Actual</button>
+                <button type="button" data-basemap="topo" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-left border border-pergamino-300 bg-pergamino-50/90 text-tinta-800 hover:bg-oro-50 transition-colors">⛰️ Relieve y Altura</button>
+                <button type="button" data-basemap="historical" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-left border border-pergamino-300 bg-pergamino-50/90 text-tinta-800 hover:bg-oro-50 transition-colors">⏳ Satelital de la Época</button>
+              </div>
+              <div class="pt-2 border-t border-pergamino-200 space-y-1 text-[11px] text-tinta-700 px-1">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input id="toggle-routes" type="checkbox" checked class="accent-cafetal-700">
+                  <span>Rutas históricas</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input id="toggle-territory" type="checkbox" checked class="accent-cafetal-700">
+                  <span>Territorio Umbra</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input id="toggle-labels" type="checkbox" checked class="accent-cafetal-700">
+                  <span>Nombres actuales</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- CONTROLES DE NAVEGACIÓN EN LA ESQUINA INFERIOR DERECHA -->
+            <div class="absolute bottom-7 right-3 z-[400] flex flex-col gap-1.5">
+              <button id="atlas-zoom-in" type="button" class="w-9 h-9 rounded-xl bg-pergamino-50/95 hover:bg-oro-100 text-tinta-900 border border-pergamino-300 shadow-md font-bold text-base flex items-center justify-center" title="Acercar">+</button>
+              <button id="atlas-zoom-out" type="button" class="w-9 h-9 rounded-xl bg-pergamino-50/95 hover:bg-oro-100 text-tinta-900 border border-pergamino-300 shadow-md font-bold text-base flex items-center justify-center" title="Alejar">&minus;</button>
+              <button id="atlas-zoom-reset" type="button" class="w-9 h-9 rounded-xl bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 border border-cafetal-800 shadow-md text-xs font-bold flex items-center justify-center" title="Centrar en Anserma">◎</button>
+              <button id="atlas-fullscreen" type="button" class="w-9 h-9 rounded-xl bg-pergamino-50/95 hover:bg-oro-100 text-tinta-900 border border-pergamino-300 shadow-md text-xs font-bold flex items-center justify-center" title="Pantalla completa">⛶</button>
+            </div>
+
+            <!-- COORDENADAS EN VIVO EN LA ESQUINA INFERIOR IZQUIERDA -->
+            <div id="atlas-coords-readout" class="absolute bottom-2 left-3 z-[400] px-2.5 py-1 rounded-lg bg-tinta-900/80 text-pergamino-100 font-mono text-[10.5px] border border-oro-500/30 pointer-events-none">
+              5.2296° N, 75.7878° O · Zoom 11
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL DE INSPECCIÓN Y LEYENDA -->
+        <div class="lg:col-span-4 space-y-5">
+          <div id="atlas-detail-card" class="p-6 rounded-2xl bg-pergamino-50 border-2 border-oro-300 shadow-card">
+            <!-- Rellenado dinámicamente -->
+          </div>
+
+          <div class="p-5 rounded-2xl bg-pergamino-100 border border-pergamino-300 space-y-3">
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-tinta-700">Convenciones de la capa activa</div>
+            <div id="atlas-legend" class="space-y-2"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl callout-complemento border border-cafetal-200 text-xs text-tinta-700 leading-relaxed">
+            <strong class="text-cafetal-900">Cómo usar la Vista de Época:</strong> Combina la topografía satelital real de la cordillera con un filtro atmosférico-histórico, ocultando nombres modernos para visualizar la selva virgen Umbra (1535), el Camino Real colonial o la ruta del traslado de 1722 sobre el relieve verdadero.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFIL TOPOGRÁFICO INTERACTIVO DE ALTURA (SVG + WIKIPEDIA + GOOGLE MAPS) -->
+    <section class="rounded-3xl bg-pergamino-50 border border-pergamino-300 p-6 sm:p-8 shadow-sm reveal space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="badge-cartilla">Corte Geográfico Interactivo Oeste &rarr; Este</span>
+          <h2 class="font-serif text-2xl font-bold text-tinta-900 mt-1">¿Cómo se emplaza Anserma entre dos cordilleras y dos ríos?</h2>
+          <p class="text-xs text-tinta-600 mt-1">Haz clic en cualquier punto del perfil para ver su ficha, abrir su artículo en Wikipedia o ir directamente a sus coordenadas en Google Maps.</p>
+        </div>
+        <span class="font-mono text-xs text-tinta-500">Perfil esquemático de altitud (m s. n. m.)</span>
+      </div>
+
+      <svg id="elevation-profile-svg" viewBox="0 0 820 225" class="w-full h-auto rounded-2xl bg-gradient-to-b from-niebla-50 to-pergamino-100 border border-pergamino-300" role="group" aria-label="Perfil topográfico interactivo de oeste a este">
+        <defs>
+          <linearGradient id="profileFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1B6348" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#453022" stop-opacity="0.88"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#B29984" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.55">
+          <line x1="50" y1="40" x2="795" y2="40"/>
+          <line x1="50" y1="100" x2="795" y2="100"/>
+          <line x1="50" y1="160" x2="795" y2="160"/>
+        </g>
+        <g font-family="JetBrains Mono" font-size="9" fill="#5C4230">
+          <text x="8" y="43">4.000 m</text>
+          <text x="8" y="103">2.000 m</text>
+          <text x="8" y="163">800 m</text>
+        </g>
+        <path d="M 55 205 L 115 38 L 210 125 L 280 162 L 355 130 L 420 105 L 485 135 L 555 168 L 645 128 L 735 88 L 795 72 L 795 205 Z" fill="url(#profileFill)"/>
+
+        <!-- Puntos clicables del perfil -->
+        <g class="map-hotspot" data-prof="tatama" role="button" tabindex="0" aria-label="Cerro Tatamá (4.100 m)" transform="translate(115, 38)">
+          <g class="hotspot-dot"><circle r="7" fill="#ECC95C" stroke="#22160F" stroke-width="1.8"/></g>
+          <text x="18" y="-12" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="700" fill="#22160F">Cerro Tatamá (4.100 m)</text>
+        </g>
+
+        <g class="map-hotspot" data-prof="risaralda" role="button" tabindex="0" aria-label="Río Risaralda (~920 m)" transform="translate(280, 162)">
+          <g class="hotspot-dot"><circle r="7" fill="#4A7589" stroke="#FFFFFF" stroke-width="1.8"/></g>
+          <text x="0" y="24" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="700" fill="#DFEAEE">Río Risaralda (~920 m)</text>
+        </g>
+
+        <g class="map-hotspot active" data-prof="anserma" role="button" tabindex="0" aria-label="Anserma (1.790 m)" transform="translate(420, 105)">
+          <circle r="15" fill="#C55236" fill-opacity="0.28" class="svg-pulse-ring"/>
+          <g class="hotspot-dot"><circle r="8.5" fill="#C55236" stroke="#FAF5EB" stroke-width="2.2"/></g>
+          <text x="0" y="-17" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#863220">ANSERMA (1.790 m)</text>
+          <text x="0" y="25" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#FAF0CD">Cuchilla de Umbra</text>
+        </g>
+
+        <g class="map-hotspot" data-prof="cauca" role="button" tabindex="0" aria-label="Río Cauca (~780 m)" transform="translate(555, 168)">
+          <g class="hotspot-dot"><circle r="7" fill="#4A7589" stroke="#FFFFFF" stroke-width="1.8"/></g>
+          <text x="0" y="24" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="700" fill="#DFEAEE">Río Cauca (~780 m)</text>
+        </g>
+
+        <g class="map-hotspot" data-prof="manizales" role="button" tabindex="0" aria-label="Cordillera Central / Manizales (2.150 m)" transform="translate(735, 88)">
+          <g class="hotspot-dot"><circle r="7.5" fill="#C88D22" stroke="#FAF5EB" stroke-width="1.8"/></g>
+          <text x="-58" y="-18" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="700" fill="#22160F">Cordillera Central / Manizales (2.150 m)</text>
+        </g>
+      </svg>
+
+      <!-- Tarjeta interactiva del punto seleccionado en el perfil -->
+      <div id="elevation-detail-bar" class="p-4 sm:p-5 rounded-2xl bg-pergamino-100 border border-oro-300 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Rellenado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- MUNICIPIOS HERMANOS: HISTORIA COMPARADA -->
+    <section id="municipios-hermanos" class="reveal space-y-6">
+      <div>
+        <span class="badge-complemento">Historia Regional Comparada · Textos y Archivos Vecinos</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tinta-900 mt-2">Municipios Hermanos que completan la historia de Anserma</h2>
+        <p class="text-sm sm:text-base text-tinta-600 mt-1 max-w-3xl">
+          Muchas piezas perdidas del pasado de Anserma reposan hoy en los archivos parroquiales, memorias mineras y crónicas locales de los municipios que nacieron de su provincia o compartieron su camino real.
+        </p>
+      </div>
+
+      <div id="neighbors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Generado dinámicamente desde ANSERMA_DATA.neighbors -->
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="assets/js/data-historia.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/interactive-maps.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('neighbors-grid');
+      if (!grid || !window.ANSERMA_DATA) return;
+      grid.innerHTML = window.ANSERMA_DATA.neighbors.map((n) => `
+        <article class="card-editorial rounded-3xl bg-pergamino-50 border border-pergamino-300 overflow-hidden shadow-sm flex flex-col">
+          <div class="portrait-frame h-40 cursor-pointer" data-lightbox data-title="${n.name} (${n.dept})" data-caption="${n.connection} ${n.detail}">
+            <img src="${n.image}" alt="${n.name}" class="w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col space-y-2.5">
+            <div class="font-mono text-[10.5px] font-bold uppercase text-cafetal-700">${n.dept}</div>
+            <h3 class="font-serif text-lg font-bold text-tinta-900 leading-snug">${n.name}</h3>
+            <div class="text-xs font-semibold text-oro-800 bg-oro-50 border border-oro-200 px-2.5 py-1 rounded-lg">${n.relation}</div>
+            <p class="text-xs text-tinta-700 leading-relaxed pt-1 flex-1">${n.detail}</p>
+            <div class="pt-3 mt-auto border-t border-pergamino-200">
+              <a href="${n.wikiUrl || 'https://es.wikipedia.org/wiki/Anserma'}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-cafetal-700 hover:underline">
+                <span>Ver información actual en Wikipedia</span>
+                <span>&#8599;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // Interactividad del Perfil Topográfico (Wikipedia + Google Maps + Centrar en Atlas)
+      const PROFILE_POINTS = {
+        tatama: {
+          name: 'Cerro Tatamá (Cordillera Occidental)',
+          alt: '4.100 m s. n. m.',
+          lat: 5.1649,
+          lng: -76.0946,
+          mapsQuery: 'Cerro Tatamá, Colombia',
+          desc: '«Abuela de la Montaña», páramo virgen y frontera natural sagrada de los antiguos Umbras hacia el Chocó.',
+          wiki: 'https://es.wikipedia.org/wiki/Parque_nacional_natural_Tatam%C3%A1'
+        },
+        risaralda: {
+          name: 'Valle del Río Risaralda (antiguo Cupinga)',
+          alt: '~920 m s. n. m.',
+          lat: 5.1062,
+          lng: -75.8461,
+          mapsUrl: 'https://www.google.com/maps/place/R%C3%ADo+Risaralda/@5.1055263,-76.0065772,11z/data=!3m1!4b1!4m6!3m5!1s0x8e4798e495bb1463:0x6849f9afa3f1575a!8m2!3d5.106212!4d-75.8461448!16s%2Fg%2F11c3ymvk_v',
+          desc: 'Eje hidrográfico al occidente de Anserma; en sus vegas y quebradas tributarias se asentaron Guarma, Apía y los manantiales de sal.',
+          wiki: 'https://es.wikipedia.org/wiki/R%C3%ADo_Risaralda'
+        },
+        anserma: {
+          name: 'Anserma · Cuchilla de Todos los Santos (Loma de Umbra)',
+          alt: '1.790 m s. n. m.',
+          lat: 5.2296,
+          lng: -75.7878,
+          mapsQuery: 'Anserma, Caldas, Colombia',
+          desc: 'Atalaya natural entre dos valles: centro ceremonial Umbra, asiento fundacional de 1539 y «La Abuela de Caldas».',
+          wiki: 'https://es.wikipedia.org/wiki/Anserma'
+        },
+        cauca: {
+          name: 'Cañón del Río Cauca (sector Irra)',
+          alt: '~780 m s. n. m.',
+          lat: 5.2856,
+          lng: -75.6672,
+          mapsUrl: 'https://www.google.com/maps/place/R%C3%ADo+Cauca/@5.9136998,-78.2121226,7z/data=!3m1!4b1!4m6!3m5!1s0x8e4678f7181a0069:0x1e4d44ebbd1d0032!8m2!3d5.8024571!4d-75.6536336!16zL20vMDJ0MXgw',
+          desc: 'Gran arteria fluvial al oriente de Anserma que separaba la nación Umbra del centro de Caldas y articulaba el comercio hacia Cali.',
+          wiki: 'https://es.wikipedia.org/wiki/R%C3%ADo_Cauca'
+        },
+        manizales: {
+          name: 'Cordillera Central / Manizales',
+          alt: '2.150 m s. n. m.',
+          lat: 5.0689,
+          lng: -75.5174,
+          mapsUrl: 'https://www.google.com/maps/place/Cordillera+Central/@4.9999998,-75.0102998,15z/data=!3m1!4b1!4m6!3m5!1s0x8e47531a8bd513c7:0xfe11691c07d7dbe0!8m2!3d5!4d-75!16s%2Fg%2F12vs21j86',
+          desc: 'Capital del Departamento de Caldas desde 1905, conectada con Anserma desde la apertura del camino de herradura de 1870.',
+          wiki: 'https://es.wikipedia.org/wiki/Manizales'
+        }
+      };
+
+      const profBar = document.getElementById('elevation-detail-bar');
+      const profNodes = document.querySelectorAll('#elevation-profile-svg .map-hotspot');
+
+      function selectProf(key) {
+        const p = PROFILE_POINTS[key];
+        if (!p || !profBar) return;
+        profNodes.forEach((n) => n.classList.toggle('active', n.getAttribute('data-prof') === key));
+        const gmaps = p.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.mapsQuery || `${p.lat},${p.lng}`)}`;
+        profBar.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] font-bold text-oro-800">${p.alt}</span>
+              <span class="font-mono text-[11px] text-tinta-500">· ${p.lat.toFixed(4)}° N, ${Math.abs(p.lng).toFixed(4)}° O</span>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-tinta-900">${p.name}</h3>
+            <p class="text-xs sm:text-sm text-tinta-700">${p.desc}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="${p.wiki}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 text-xs font-semibold transition-colors">Wikipedia &#8599;</a>
+            <a href="${gmaps}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-oro-500 hover:bg-oro-600 text-tinta-900 text-xs font-bold transition-colors">Ver en Google Maps &#8599;</a>
+            <button type="button" id="prof-focus-atlas" class="px-3.5 py-2 rounded-xl bg-pergamino-200 hover:bg-oro-100 text-tinta-900 text-xs font-semibold border border-pergamino-300 transition-colors">Ver en Atlas &uarr;</button>
+          </div>
+        `;
+        const focusBtn = document.getElementById('prof-focus-atlas');
+        if (focusBtn) {
+          focusBtn.addEventListener('click', () => {
+            if (typeof window.focusAtlasPoint === 'function') {
+              window.focusAtlasPoint(p.lat, p.lng, 12);
+            }
+          });
+        }
+      }
+
+      profNodes.forEach((n) => {
+        const act = () => selectProf(n.getAttribute('data-prof'));
+        n.addEventListener('click', act);
+        n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+      selectProf('anserma');
+    });
+  </script>
+</body>
+</html>

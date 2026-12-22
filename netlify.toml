@@ -1,0 +1,13 @@
+[build]
+  publish = "sitio-web"
+
+[[headers]]
+  for = "/assets/descargas/*.pdf"
+  [headers.values]
+    Content-Type = "application/pdf"
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
