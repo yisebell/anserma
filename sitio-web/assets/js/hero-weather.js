@@ -4,8 +4,8 @@
    ========================================================================== */
 
 (function () {
-  const ANSERMA_LAT = 5.2367;
-  const ANSERMA_LNG = -75.7836;
+  const ANSERMA_LAT = 5.2296;
+  const ANSERMA_LNG = -75.7878;
 
   // Paletas atmosféricas cuidadosamente diseñadas con contraste garantizado
   const THEMES = {
@@ -180,12 +180,26 @@
     return 'noche';
   }
 
-  function mapWmoToWeather(code) {
-    if (code === 0 || code === 1) return 'soleado';
-    if (code === 2 || code === 3 || code === 45 || code === 48) return 'nublado';
+  function mapWmoToWeather(current) {
+    const code = Number(current.weather_code || 0);
+    const precip = Number(current.precipitation || 0);
+    const rain = Number(current.rain || 0);
+    const clouds = Number(current.cloud_cover != null ? current.cloud_cover : 50);
+
     if (code >= 95) return 'tormenta';
-    if (code >= 51) return 'lluvia';
-    return 'nublado';
+
+    // En zonas andinas como Anserma (1.790 m), los modelos suelen emitir llovizna traza
+    // (código 51/61/80 con < 0.4 mm) cuando en realidad el cielo está nublado sin lluvia real.
+    const isStrongRainCode = (code >= 63 && code <= 67) || (code >= 81 && code <= 82);
+    if (code >= 51) {
+      if (isStrongRainCode || precip >= 0.4 || rain >= 0.3) return 'lluvia';
+      return clouds >= 55 ? 'nublado' : 'soleado';
+    }
+
+    if (code === 0 || code === 1) return 'soleado';
+    if (code === 2) return clouds >= 50 ? 'nublado' : 'soleado';
+    if (code === 3 || code === 45 || code === 48) return 'nublado';
+    return clouds >= 55 ? 'nublado' : 'soleado';
   }
 
   function initHeroAtmosphere() {
@@ -307,13 +321,13 @@
       currentPeriod = getSystemPeriod();
       applyScene();
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${ANSERMA_LAT}&longitude=${ANSERMA_LNG}&current=temperature_2m,weather_code,is_day&timezone=America%2FBogota`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${ANSERMA_LAT}&longitude=${ANSERMA_LNG}&current=temperature_2m,weather_code,precipitation,rain,cloud_cover,is_day&timezone=America%2FBogota`;
         const resp = await fetch(url);
         if (!resp.ok) return;
         const data = await resp.json();
         if (data && data.current) {
           liveTemp = data.current.temperature_2m;
-          liveWeather = mapWmoToWeather(data.current.weather_code);
+          liveWeather = mapWmoToWeather(data.current);
           if (!isManual) {
             currentWeather = liveWeather;
             applyScene();
