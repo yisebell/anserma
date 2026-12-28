@@ -1,6 +1,10 @@
 [build]
   publish = "sitio-web"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [[headers]]
   for = "/assets/descargas/*.pdf"
   [headers.values]

@@ -179,6 +179,15 @@
             </nav>
 
             <div class="flex items-center gap-2">
+              <button type="button" data-open-suggestions
+                class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-oro-100/90 hover:bg-oro-200 text-tinta-900 border border-oro-300 transition-colors"
+                title="Enviar una sugerencia o aporte histórico">
+                <svg class="w-4 h-4 text-oro-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/>
+                </svg>
+                <span class="hidden md:inline">Sugerencias</span>
+              </button>
+
               <button id="theme-toggle-btn" type="button"
                 class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
                 aria-label="Cambiar tema" title="Cambiar entre modo claro y modo oscuro">
@@ -271,6 +280,11 @@
                 <li><a href="patrimonio-vivo.html" class="hover:text-oro-300 transition-colors">Patrimonio Vivo: Documentos, Apellidos, Ruta y Quiz</a></li>
                 <li><a href="simbolos.html" class="hover:text-oro-300 transition-colors">Símbolos Patrios: Escudo (1545), Bandera (1953) e Himno</a></li>
                 <li><a href="personajes-y-fuentes.html" class="hover:text-oro-300 transition-colors">Galería de Personajes, Diccionario y Cartillas PDF</a></li>
+                <li class="pt-1">
+                  <button type="button" data-open-suggestions class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-oro-500 hover:bg-oro-400 text-tinta-900 text-xs font-bold transition-colors">
+                    <span>✉ Enviar sugerencia o aporte histórico</span>
+                  </button>
+                </li>
               </ul>
               <p class="pt-3 text-xs text-tinta-300">
                 <a href="https://es.wikipedia.org/wiki/Anserma" target="_blank" rel="noopener" class="underline hover:text-oro-300">Anserma, Caldas, Colombia</a> · 1.790 m s. n. m. · Patrimonio Mundial UNESCO — Paisaje Cultural Cafetero (2011).
@@ -278,7 +292,19 @@
             </div>
           </div>
 
-          <div class="mt-10 pt-6 border-t border-tinta-700/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-tinta-300">
+          <div class="mt-8 p-5 rounded-2xl bg-tinta-800/75 border border-oro-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-0.5 text-xs">
+              <div class="font-mono text-[10.5px] uppercase tracking-wider text-oro-300 font-bold">Desarrollado por</div>
+              <div class="font-serif text-base font-bold text-pergamino-50">Leandro James Hidalgo Arias.</div>
+              <div class="text-pergamino-200">Ingeniero de Sistemas y Computación.</div>
+              <div class="text-tinta-300">Universidad Tecnológica de Pereira · 2026</div>
+            </div>
+            <button type="button" data-open-suggestions class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cafetal-700 hover:bg-cafetal-600 text-pergamino-50 text-xs font-semibold border border-cafetal-500/40 transition-colors">
+              <span>✉ Buzón de sugerencias</span>
+            </button>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-tinta-700/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-tinta-300">
             <p>Basado en la Cátedra de Historia de Anserma (Lic. Luis Gabriel Montoya, 2001–2003) + Archivo Complementario.</p>
             <p class="font-mono text-oro-300/90">15 de agosto de 1539 — 487 años de historia viva</p>
           </div>
@@ -969,11 +995,204 @@
     }
   }
 
+  // Ventana modal de Sugerencias y Aportes Históricos (conectada a Netlify Function SMTP)
+  function injectSuggestionsModal() {
+    const html = `
+      <div id="suggestions-modal" class="hidden fixed inset-0 z-50 lightbox-backdrop flex items-center justify-center p-4">
+        <div class="w-full max-w-lg max-h-[90vh] bg-pergamino-50 rounded-3xl shadow-2xl border border-oro-400/70 flex flex-col overflow-hidden">
+          <div class="p-5 border-b border-pergamino-300 flex items-start justify-between gap-3 bg-pergamino-100/80">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-cafetal-700">Buzón Ciudadano e Histórico</span>
+              <h3 class="font-serif text-xl font-bold text-tinta-900 mt-0.5">Enviar una Sugerencia</h3>
+              <p class="text-xs text-tinta-600 mt-1">¿Tienes un dato inédito, corrección, fotografía o mejora para la historia de Anserma? Escríbenos.</p>
+            </div>
+            <button id="close-suggestions-modal" type="button" class="w-9 h-9 rounded-xl bg-pergamino-200 hover:bg-pergamino-300 text-tinta-800 font-bold text-lg flex items-center justify-center shrink-0" aria-label="Cerrar ventana de sugerencias">&times;</button>
+          </div>
+
+          <form id="suggestions-form" class="p-5 overflow-y-auto space-y-3.5 text-sm">
+            <!-- Campo oculto anti-bots (honeypot) -->
+            <div class="hidden" aria-hidden="true">
+              <label for="sug-website">Sitio web</label>
+              <input id="sug-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="sug-nombre" class="block text-xs font-semibold text-tinta-800 mb-1">Tu nombre *</label>
+                <input id="sug-nombre" name="nombre" type="text" required maxlength="120" placeholder="Ej. María Gómez"
+                  class="w-full px-3.5 py-2 rounded-xl text-sm bg-pergamino-100 border border-pergamino-300 text-tinta-900 focus:outline-none focus:border-cafetal-600">
+              </div>
+              <div>
+                <label for="sug-correo" class="block text-xs font-semibold text-tinta-800 mb-1">Tu correo (opcional)</label>
+                <input id="sug-correo" name="correo" type="email" maxlength="160" placeholder="correo@ejemplo.com"
+                  class="w-full px-3.5 py-2 rounded-xl text-sm bg-pergamino-100 border border-pergamino-300 text-tinta-900 focus:outline-none focus:border-cafetal-600">
+              </div>
+            </div>
+
+            <div>
+              <label for="sug-categoria" class="block text-xs font-semibold text-tinta-800 mb-1">Tipo de sugerencia</label>
+              <select id="sug-categoria" name="categoria"
+                class="w-full px-3.5 py-2 rounded-xl text-sm bg-pergamino-100 border border-pergamino-300 text-tinta-900 focus:outline-none focus:border-cafetal-600">
+                <option value="Aporte o dato histórico">Aporte o dato histórico</option>
+                <option value="Corrección de fecha, lugar o texto">Corrección de fecha, lugar o texto</option>
+                <option value="Fotografía o documento para compartir">Fotografía o documento para compartir</option>
+                <option value="Sugerencia de diseño o funcionalidad">Sugerencia de diseño o funcionalidad</option>
+                <option value="Otro comentario">Otro comentario</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sug-mensaje" class="block text-xs font-semibold text-tinta-800 mb-1">Tu sugerencia *</label>
+              <textarea id="sug-mensaje" name="mensaje" required minlength="10" maxlength="3000" rows="4"
+                placeholder="Cuéntanos tu sugerencia, corrección o historia relacionada con Anserma..."
+                class="w-full px-3.5 py-2 rounded-xl text-sm bg-pergamino-100 border border-pergamino-300 text-tinta-900 focus:outline-none focus:border-cafetal-600 resize-y"></textarea>
+            </div>
+
+            <!-- Verificación anti-bots (Captcha matemático) -->
+            <div class="p-3.5 rounded-2xl bg-pergamino-100 border border-oro-300/80 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono font-bold uppercase text-oro-800">Verificación:</span>
+                <span id="sug-captcha-question" class="font-mono text-sm font-extrabold text-tinta-900"></span>
+                <button id="sug-captcha-refresh" type="button" class="px-2 py-0.5 rounded-lg bg-pergamino-200 hover:bg-oro-100 text-xs font-bold text-tinta-700" title="Cambiar pregunta">&#8635;</button>
+              </div>
+              <input id="sug-captcha-answer" name="captchaAnswer" type="number" inputmode="numeric" required placeholder="Respuesta"
+                class="w-28 px-3 py-1.5 rounded-xl text-sm font-mono font-bold bg-pergamino-50 border border-pergamino-300 text-tinta-900 focus:outline-none focus:border-cafetal-600">
+            </div>
+
+            <div id="sug-status" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+
+            <div class="pt-1 flex items-center justify-end gap-2">
+              <button id="cancel-suggestions-btn" type="button" class="px-4 py-2 rounded-xl bg-pergamino-200 hover:bg-pergamino-300 text-tinta-800 text-xs font-bold transition-colors">Cancelar</button>
+              <button id="submit-suggestions-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-cafetal-700 hover:bg-cafetal-800 text-pergamino-50 text-xs font-bold shadow-sm transition-colors">Enviar sugerencia</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', html);
+
+    const modal = document.getElementById('suggestions-modal');
+    const closeBtn = document.getElementById('close-suggestions-modal');
+    const cancelBtn = document.getElementById('cancel-suggestions-btn');
+    const form = document.getElementById('suggestions-form');
+    const statusBox = document.getElementById('sug-status');
+    const submitBtn = document.getElementById('submit-suggestions-btn');
+    const qEl = document.getElementById('sug-captcha-question');
+    const ansEl = document.getElementById('sug-captcha-answer');
+    const refreshBtn = document.getElementById('sug-captcha-refresh');
+
+    let capA = 3;
+    let capB = 4;
+
+    function generateCaptcha() {
+      capA = Math.floor(Math.random() * 9) + 2;
+      capB = Math.floor(Math.random() * 9) + 1;
+      if (qEl) qEl.textContent = `¿Cuánto es ${capA} + ${capB}?`;
+      if (ansEl) ansEl.value = '';
+    }
+
+    function showStatus(msg, isError) {
+      if (!statusBox) return;
+      statusBox.textContent = msg;
+      statusBox.classList.remove('hidden', 'bg-cafetal-100', 'text-cafetal-900', 'border-cafetal-300', 'bg-arcilla-100', 'text-arcilla-900', 'border-arcilla-300', 'border');
+      statusBox.classList.add('border');
+      if (isError) {
+        statusBox.classList.add('bg-arcilla-100', 'text-arcilla-900', 'border-arcilla-300');
+      } else {
+        statusBox.classList.add('bg-cafetal-100', 'text-cafetal-900', 'border-cafetal-300');
+      }
+    }
+
+    function openModal() {
+      if (!modal) return;
+      generateCaptcha();
+      if (statusBox) statusBox.classList.add('hidden');
+      modal.classList.remove('hidden');
+      const nombreInp = document.getElementById('sug-nombre');
+      if (nombreInp) setTimeout(() => nombreInp.focus(), 60);
+    }
+
+    function closeModal() {
+      if (modal) modal.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-open-suggestions]')) {
+        e.preventDefault();
+        openModal();
+      }
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    if (refreshBtn) refreshBtn.addEventListener('click', generateCaptcha);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const ansVal = parseInt(ansEl.value, 10);
+        if (ansVal !== capA + capB) {
+          showStatus('La suma de verificación no coincide. Intenta de nuevo.', true);
+          generateCaptcha();
+          return;
+        }
+
+        const payload = {
+          nombre: document.getElementById('sug-nombre').value.trim(),
+          correo: document.getElementById('sug-correo').value.trim(),
+          categoria: document.getElementById('sug-categoria').value,
+          mensaje: document.getElementById('sug-mensaje').value.trim(),
+          website: document.getElementById('sug-website').value,
+          captchaA: capA,
+          captchaB: capB,
+          captchaAnswer: ansVal,
+          pagina: document.title || window.location.pathname
+        };
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando...';
+        }
+        showStatus('Enviando tu sugerencia...', false);
+
+        try {
+          const resp = await fetch('/.netlify/functions/enviar-sugerencia', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || 'No se pudo enviar la sugerencia en este momento.');
+          }
+          showStatus(data.message || '¡Gracias! Tu sugerencia fue enviada correctamente.', false);
+          form.reset();
+          generateCaptcha();
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'sugerencia_enviada', { categoria: payload.categoria });
+          }
+        } catch (err) {
+          showStatus(err.message || 'Ocurrió un error al enviar. Si estás en modo local sin Netlify Functions, pruébalo en el sitio publicado en Netlify.', true);
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar sugerencia';
+          }
+        }
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     injectHeader();
     injectFooter();
     injectSearchAndLightbox();
     injectFloatingDictionary();
+    injectSuggestionsModal();
     initSectionOutline();
     initScrollAndReveal();
     initTabs();

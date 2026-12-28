@@ -1,0 +1,9 @@
+{
+  "name": "anserma-historica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma histórica interactiva de Anserma, Caldas con Netlify Functions para envío de sugerencias vía SMTP de Google.",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
