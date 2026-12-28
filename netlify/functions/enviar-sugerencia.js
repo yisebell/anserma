@@ -75,9 +75,9 @@ exports.handler = async function (event) {
     };
   }
 
-  const smtpUser = process.env.SMTP_USER || 'yisebell.pruebas@gmail.com';
-  const smtpPass = process.env.SMTP_PASS || '';
-  const smtpTo = process.env.SMTP_TO || 'yisebell.pruebas@gmail.com';
+  const smtpUser = (process.env.SMTP_USER || 'yisebell.pruebas@gmail.com').trim();
+  const smtpPass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
+  const smtpTo = (process.env.SMTP_TO || 'yisebell.pruebas@gmail.com').trim();
 
   if (!smtpPass) {
     return {
