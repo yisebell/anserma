@@ -180,9 +180,9 @@
 
             <div class="flex items-center gap-2">
               <button type="button" data-open-suggestions
-                class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-oro-100/90 hover:bg-oro-200 text-tinta-900 border border-oro-300 transition-colors"
+                class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
                 title="Enviar una sugerencia o aporte histórico">
-                <svg class="w-4 h-4 text-oro-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-oro-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/>
                 </svg>
                 <span class="hidden md:inline">Sugerencias</span>
