@@ -48,23 +48,26 @@
 
   // Diccionario exacto de interfaz y textos principales (ES -> EN / Umbrá-glosa)
   const EXACT_MAP = {
-    // Cabecera y navegación
-    'Anserma Histórica': { en: 'Historic Anserma', umbra: 'Humbra · Anserma Histórica' },
-    'La Abuela de Caldas · 1539–2026': { en: 'The Grandmother of Caldas · 1539–2026', umbra: 'Tierra de Ancer (Sal) · 1539–2026' },
-    'Inicio': { en: 'Home', umbra: 'Humbra (Inicio)' },
-    'I. Prehispánica': { en: 'I. Pre-Hispanic', umbra: 'I. Umbrá (Prehispánica)' },
-    'II. Conquista': { en: 'II. Conquest', umbra: 'II. Choque (1535–1549)' },
-    'III. Colonia': { en: 'III. Colonial Era', umbra: 'III. Colonia' },
-    'IV. Siglo XIX': { en: 'IV. 19th Century', umbra: 'IV. Siglo XIX' },
-    'V–VI. XX–XXI': { en: 'V–VI. 20th–21st C.', umbra: 'V–VI. XX–XXI' },
-    'Atlas': { en: 'Atlas', umbra: 'Tatamá · Atlas' },
-    'Cronología': { en: 'Timeline', umbra: 'Ãchú · Cronología' },
-    'Símbolos': { en: 'Symbols', umbra: 'Emblemas · Símbolos' },
-    'Patrimonio': { en: 'Heritage', umbra: 'Tianguez · Patrimonio' },
-    'Archivo': { en: 'Archive', umbra: 'Memoria · Archivo' },
-    'Sugerencias': { en: 'Suggestions', umbra: 'Voces (Sugerencias)' },
-    'Buscar': { en: 'Search', umbra: 'Indagar (Buscar)' },
-    'Diccionario': { en: 'Dictionary', umbra: 'Voces Umbra' },
+    // Cabecera y navegación (etiquetas compactas para evitar desbordes)
+    'Anserma Histórica': { en: 'Historic Anserma', umbra: 'Humbra · Anserma' },
+    'La Abuela de Caldas · 1539–2026': { en: 'Grandmother of Caldas · 1539–2026', umbra: 'Tierra de Ancer · 1539–2026' },
+    'Inicio': { en: 'Home', umbra: 'Humbra' },
+    'I. Umbra': { en: 'I. Umbra', umbra: 'I. Umbrá' },
+    'I. Prehispánica': { en: 'I. Umbra', umbra: 'I. Umbrá' },
+    'II. Conquista': { en: 'II. Conquest', umbra: 'II. Choque' },
+    'III. Colonia': { en: 'III. Colony', umbra: 'III. Colonia' },
+    'IV. s. XIX': { en: 'IV. 19th C.', umbra: 'IV. s. XIX' },
+    'IV. Siglo XIX': { en: 'IV. 19th C.', umbra: 'IV. s. XIX' },
+    'V–VI. s. XX–XXI': { en: 'V–VI. Modern', umbra: 'V–VI. Hoy' },
+    'V–VI. XX–XXI': { en: 'V–VI. Modern', umbra: 'V–VI. Hoy' },
+    'Atlas': { en: 'Atlas', umbra: 'Tatamá' },
+    'Cronología': { en: 'Timeline', umbra: 'Ãchú' },
+    'Símbolos': { en: 'Symbols', umbra: 'Símbolos' },
+    'Patrimonio': { en: 'Heritage', umbra: 'Tianguez' },
+    'Archivo': { en: 'Archive', umbra: 'Archivo' },
+    'Sugerencias': { en: 'Suggestions', umbra: 'Voces' },
+    'Buscar': { en: 'Search', umbra: 'Buscar' },
+    'Diccionario': { en: 'Dictionary', umbra: 'Voces Umbrá' },
 
     // Índice flotante
     'Índice': { en: 'Index', umbra: 'Guía Umbrá' },
@@ -340,11 +343,11 @@
     return `
       <div id="lang-switcher-wrap" class="relative" data-no-i18n="true">
         <button id="lang-switcher-btn" type="button" aria-haspopup="true" aria-expanded="false"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
+          class="inline-flex items-center gap-1 h-8 px-2 rounded-xl text-xs font-semibold bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
           title="Cambiar idioma / Change language / Lengua Umbrá">
           <span class="text-sm leading-none" aria-hidden="true">🌐</span>
           <span id="lang-active-flag" class="inline-flex items-center">${FLAGS_SVG[cur]}</span>
-          <span id="lang-active-code" class="hidden sm:inline font-mono text-[11px] font-bold">${LANG_META[cur].code}</span>
+          <span id="lang-active-code" class="hidden 2xl:inline font-mono text-[10.5px] font-bold">${LANG_META[cur].code}</span>
         </button>
 
         <div id="lang-switcher-menu" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-pergamino-50 border border-pergamino-300 shadow-2xl p-1.5 z-50 space-y-1">

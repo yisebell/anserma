@@ -21,17 +21,17 @@
   applyInitialTheme();
 
   const NAV_ITEMS = [
-    { href: 'index.html', label: 'Inicio', short: 'Inicio', id: 'inicio' },
-    { href: 'prehispanica.html', label: 'I. Prehispánica', short: 'Umbra', id: 'prehispanica' },
-    { href: 'conquista.html', label: 'II. Conquista', short: '1535–1549', id: 'conquista' },
-    { href: 'colonia.html', label: 'III. Colonia', short: '1550–1810', id: 'colonia' },
-    { href: 'siglo-xix.html', label: 'IV. Siglo XIX', short: '1810–1904', id: 'siglo-xix' },
-    { href: 'siglo-xx-xxi.html', label: 'V–VI. XX y XXI', short: '1905–2026', id: 'siglo-xx-xxi' },
-    { href: 'atlas.html', label: 'Atlas', short: 'Mapas', id: 'atlas' },
-    { href: 'cronologia.html', label: 'Cronología', short: 'Timeline', id: 'cronologia' },
-    { href: 'simbolos.html', label: 'Símbolos', short: 'Heráldica', id: 'simbolos' },
-    { href: 'patrimonio-vivo.html', label: 'Patrimonio', short: 'Reto', id: 'patrimonio' },
-    { href: 'personajes-y-fuentes.html', label: 'Archivo', short: 'PDFs', id: 'archivo' }
+    { href: 'index.html', label: 'Inicio', short: 'Inicio', tip: 'Portada · Anserma Histórica', id: 'inicio' },
+    { href: 'prehispanica.html', label: 'I. Umbra', short: 'Umbra', tip: 'Capítulo I · Anserma Prehispánica y Mundo Umbra', id: 'prehispanica' },
+    { href: 'conquista.html', label: 'II. Conquista', short: '1535–1549', tip: 'Capítulo II · Choque de Culturas (1535–1549)', id: 'conquista' },
+    { href: 'colonia.html', label: 'III. Colonia', short: '1550–1810', tip: 'Capítulo III · Anserma Colonial y Traslado (1550–1810)', id: 'colonia' },
+    { href: 'siglo-xix.html', label: 'IV. s. XIX', short: '1810–1904', tip: 'Capítulo IV · Siglo XIX, Colonos y Café (1810–1904)', id: 'siglo-xix' },
+    { href: 'siglo-xx-xxi.html', label: 'V–VI. s. XX–XXI', short: '1905–2026', tip: 'Capítulos V–VI · Siglos XX y XXI (1905–2026)', id: 'siglo-xx-xxi' },
+    { href: 'atlas.html', label: 'Atlas', short: 'Mapas', tip: 'Atlas Satelital, Relieve, Radar Colombia y Municipios Hermanos', id: 'atlas' },
+    { href: 'cronologia.html', label: 'Cronología', short: 'Timeline', tip: 'Gran Línea del Tiempo (Anserma · Colombia · Mundo)', id: 'cronologia' },
+    { href: 'simbolos.html', label: 'Símbolos', short: 'Heráldica', tip: 'Escudo (1545), Bandera (1953) e Himno de Anserma', id: 'simbolos' },
+    { href: 'patrimonio-vivo.html', label: 'Patrimonio', short: 'Reto', tip: 'Patrimonio Vivo: Documentos, Apellidos, Ruta y Quiz', id: 'patrimonio' },
+    { href: 'personajes-y-fuentes.html', label: 'Archivo', short: 'PDFs', tip: 'Personajes Históricos, Diccionario y 5 Cartillas PDF', id: 'archivo' }
   ];
 
   // Mapa completo de ciudades, municipios y ubicaciones geográficas -> Wikipedia (ES)
@@ -140,7 +140,7 @@
 
     const linksDesktop = NAV_ITEMS.map((item) => {
       const isActive = item.id === activeId;
-      return `<a href="${item.href}" class="px-2 py-1.5 rounded-lg text-[11.5px] font-semibold transition-all whitespace-nowrap ${
+      return `<a href="${item.href}" title="${item.tip}" class="px-2 py-1 rounded-lg text-[11.5px] font-semibold transition-all whitespace-nowrap ${
         isActive
           ? 'bg-cafetal-700 text-pergamino-50 shadow-sm'
           : 'text-tinta-700 hover:bg-pergamino-200/80 hover:text-cafetal-800'
@@ -149,7 +149,7 @@
 
     const linksMobile = NAV_ITEMS.map((item) => {
       const isActive = item.id === activeId;
-      return `<a href="${item.href}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
+      return `<a href="${item.href}" title="${item.tip}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
         isActive
           ? 'bg-cafetal-700 text-pergamino-50'
           : 'text-tinta-800 hover:bg-pergamino-200'
@@ -160,52 +160,50 @@
       <div id="reading-progress"></div>
       <header id="main-fixed-header" class="fixed top-0 left-0 right-0 z-40 bg-pergamino-50/95 backdrop-blur-md border-b border-pergamino-300/80 shadow-sm">
         <div class="borde-umbra"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex items-center justify-between h-16 gap-3">
-            <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2">
+          <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
+            <a href="index.html" class="flex items-center gap-2.5 group shrink-0" title="Ir a la portada de Anserma Histórica">
               ${renderFlagMiniSVG()}
               <div class="leading-tight">
-                <div class="font-serif font-bold text-base sm:text-lg text-tinta-900 group-hover:text-cafetal-700 transition-colors">
+                <div class="font-serif font-bold text-sm sm:text-base text-tinta-900 group-hover:text-cafetal-700 transition-colors whitespace-nowrap">
                   Anserma Histórica
                 </div>
-                <div class="text-[11px] font-medium text-tinta-500 tracking-wide">
+                <div class="text-[10.5px] font-medium text-tinta-500 tracking-wide whitespace-nowrap">
                   La Abuela de Caldas · 1539–2026
                 </div>
               </div>
             </a>
 
-            <nav class="hidden xl:flex items-center gap-1" aria-label="Navegación principal">
+            <nav class="hidden lg:flex flex-wrap items-center justify-center gap-1" aria-label="Navegación principal">
               ${linksDesktop}
             </nav>
 
-            <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="flex items-center gap-1.5 shrink-0">
               ${window.ANSERMA_I18N ? window.ANSERMA_I18N.renderLanguageSwitcherHTML() : ''}
 
               <button type="button" data-open-suggestions
-                class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
-                title="Enviar una sugerencia o aporte histórico">
+                class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
+                aria-label="Enviar sugerencia" title="Enviar sugerencia o aporte histórico">
                 <svg class="w-4 h-4 text-oro-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/>
                 </svg>
-                <span class="hidden md:inline">Sugerencias</span>
               </button>
 
               <button id="theme-toggle-btn" type="button"
-                class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
                 aria-label="Cambiar tema" title="Cambiar entre modo claro y modo oscuro">
               </button>
 
               <button id="open-search-btn" type="button"
-                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
-                title="Buscar personajes, fechas, lugares o palabras Umbra (Ctrl+K)">
+                class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
+                aria-label="Buscar" title="Buscar personajes, fechas, lugares o palabras Umbra (Ctrl+K)">
                 <svg class="w-4 h-4 text-cafetal-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/>
                 </svg>
-                <span class="hidden sm:inline">Buscar</span>
               </button>
 
-              <button id="mobile-menu-btn" type="button" aria-label="Abrir menú"
-                class="xl:hidden inline-flex items-center justify-center p-2 rounded-xl text-tinta-800 bg-pergamino-200/80 hover:bg-pergamino-300/60 border border-pergamino-300">
+              <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" title="Abrir menú de navegación"
+                class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-xl text-tinta-800 bg-pergamino-200/80 hover:bg-pergamino-300/60 border border-pergamino-300">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
@@ -214,13 +212,25 @@
           </div>
         </div>
 
-        <div id="mobile-menu" class="hidden xl:hidden border-t border-pergamino-300 bg-pergamino-50 px-4 py-4 shadow-lg max-h-[80vh] overflow-y-auto">
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-pergamino-300 bg-pergamino-50 px-4 py-4 shadow-lg max-h-[80vh] overflow-y-auto">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             ${linksMobile}
           </div>
         </div>
       </header>
     `;
+
+    const hdrEl = document.getElementById('main-fixed-header');
+    function syncHeaderOffset() {
+      if (hdrEl) {
+        document.body.style.paddingTop = hdrEl.offsetHeight + 'px';
+      }
+    }
+    syncHeaderOffset();
+    window.addEventListener('resize', syncHeaderOffset);
+    if ('ResizeObserver' in window && hdrEl) {
+      new ResizeObserver(syncHeaderOffset).observe(hdrEl);
+    }
 
     updateThemeButtonIcon();
     const themeBtn = document.getElementById('theme-toggle-btn');
