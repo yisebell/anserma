@@ -178,7 +178,9 @@
               ${linksDesktop}
             </nav>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              ${window.ANSERMA_I18N ? window.ANSERMA_I18N.renderLanguageSwitcherHTML() : ''}
+
               <button type="button" data-open-suggestions
                 class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-pergamino-200/80 hover:bg-oro-100 text-tinta-800 border border-pergamino-300 transition-colors"
                 title="Enviar una sugerencia o aporte histórico">
@@ -1306,5 +1308,6 @@
     initTabs();
     initSelectionDictionary();
     initLocationLinks();
+    if (window.ANSERMA_I18N) window.ANSERMA_I18N.init();
   });
 })();
