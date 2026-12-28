@@ -276,12 +276,13 @@
     const blocks = root.querySelectorAll('p, li, figcaption, blockquote, h2, h3, h4');
     blocks.forEach((el) => {
       if (el.closest('[data-no-i18n]')) return;
-      // No tocar bloques que contengan controles interactivos o enlaces con lógica compleja
       if (el.querySelector('button, input, select, textarea, svg, img, div, article, section, ul, ol')) return;
-      // Solo intervenir si el bloque tiene hijos inline (strong/em/span/a) cuya combinación completa está en el diccionario
-      if (!el.children.length) return;
 
-      if (!originalBlockHTMLMap.has(el)) {
+      const alreadySaved = originalBlockHTMLMap.has(el);
+      // Si ya fue guardado previamente, SIEMPRE procesarlo para poder restaurar el español original
+      if (!alreadySaved && !el.children.length) return;
+
+      if (!alreadySaved) {
         originalBlockHTMLMap.set(el, {
           html: el.innerHTML,
           text: norm(el.textContent)
@@ -289,19 +290,16 @@
       }
       const saved = originalBlockHTMLMap.get(el);
 
-      if (lang === 'es') {
-        if (el.innerHTML !== saved.html) el.innerHTML = saved.html;
-        return;
-      }
-
       if (lang === 'en') {
         const tr = dict[saved.text];
         if (tr && tr !== saved.text) {
           el.textContent = tr;
         }
-      } else if (lang === 'umbra') {
-        // En Umbrá restauramos primero el HTML con negritas/enlaces y luego el walker aplica las glosas
-        if (el.innerHTML !== saved.html) el.innerHTML = saved.html;
+      } else {
+        // Para Español y Umbrá restauramos primero el HTML original en español (y en Umbrá se glosa encima)
+        if (el.innerHTML !== saved.html) {
+          el.innerHTML = saved.html;
+        }
       }
     });
   }
