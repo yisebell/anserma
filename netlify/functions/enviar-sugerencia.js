@@ -75,6 +75,41 @@ exports.handler = async function (event) {
     };
   }
 
+  // Validación del archivo adjunto opcional (JPG, PNG, WEBP o PDF · máx. 3 MB)
+  const MAX_BYTES = 3 * 1024 * 1024;
+  const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp', 'application/pdf']);
+  const attachments = [];
+  let adjuntoResumen = 'Ninguno';
+
+  if (body.adjunto && body.adjunto.contentBase64) {
+    const contentType = String(body.adjunto.contentType || '').trim().toLowerCase();
+    if (!ALLOWED_MIME.has(contentType)) {
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ ok: false, error: 'Tipo de archivo no permitido. Usa JPG, PNG, WEBP o PDF.' })
+      };
+    }
+    const rawBuf = Buffer.from(String(body.adjunto.contentBase64), 'base64');
+    if (!rawBuf.length || rawBuf.length > MAX_BYTES) {
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ ok: false, error: 'El archivo adjunto supera el límite máximo permitido de 3 MB.' })
+      };
+    }
+    const safeName = String(body.adjunto.filename || 'adjunto')
+      .replace(/[^a-zA-Z0-9._-]/g, '_')
+      .slice(0, 100);
+    attachments.push({
+      filename: safeName,
+      content: rawBuf,
+      contentType
+    });
+    const kb = Math.max(1, Math.round(rawBuf.length / 1024));
+    adjuntoResumen = `${safeName} (${kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : kb + ' KB'})`;
+  }
+
   const smtpUser = (process.env.SMTP_USER || 'yisebell.pruebas@gmail.com').trim();
   const smtpPass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
   const smtpTo = (process.env.SMTP_TO || 'yisebell.pruebas@gmail.com').trim();
@@ -108,6 +143,7 @@ exports.handler = async function (event) {
     `Correo: ${correo || 'No proporcionado'}`,
     `Categoría: ${categoria}`,
     `Página de origen: ${pagina}`,
+    `Archivo adjunto: ${adjuntoResumen}`,
     '',
     'Mensaje:',
     mensaje
@@ -122,7 +158,8 @@ exports.handler = async function (event) {
       <div style="padding: 20px 22px; background: #FDFBF7;">
         <p style="margin: 0 0 8px;"><strong>Nombre:</strong> ${escapeHtml(nombre)}</p>
         <p style="margin: 0 0 8px;"><strong>Correo:</strong> ${escapeHtml(correo || 'No proporcionado')}</p>
-        <p style="margin: 0 0 14px;"><strong>Página de origen:</strong> ${escapeHtml(pagina)}</p>
+        <p style="margin: 0 0 8px;"><strong>Página de origen:</strong> ${escapeHtml(pagina)}</p>
+        <p style="margin: 0 0 14px;"><strong>Archivo adjunto:</strong> ${escapeHtml(adjuntoResumen)}</p>
         <div style="padding: 14px 16px; background: #F5EFE2; border-left: 4px solid #C88D22; border-radius: 8px; white-space: pre-wrap; line-height: 1.6;">${escapeHtml(mensaje)}</div>
       </div>
       <div style="padding: 12px 22px; background: #F3EAD9; font-size: 11px; color: #5C4230;">
@@ -138,7 +175,8 @@ exports.handler = async function (event) {
       replyTo: correo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo) ? correo : undefined,
       subject,
       text: textBody,
-      html: htmlBody
+      html: htmlBody,
+      attachments
     });
 
     return {

@@ -1043,9 +1043,30 @@
 
             <div>
               <label for="sug-mensaje" class="block text-xs font-semibold text-tinta-800 mb-1">Tu sugerencia *</label>
-              <textarea id="sug-mensaje" name="mensaje" required minlength="10" maxlength="3000" rows="4"
+              <textarea id="sug-mensaje" name="mensaje" required minlength="10" maxlength="3000" rows="3"
                 placeholder="Cuéntanos tu sugerencia, corrección o historia relacionada con Anserma..."
                 class="w-full px-3.5 py-2 rounded-xl text-sm bg-pergamino-100 border border-pergamino-300 text-tinta-900 focus:outline-none focus:border-cafetal-600 resize-y"></textarea>
+            </div>
+
+            <!-- Adjuntar fotografía o documento (con límite de 3 MB) -->
+            <div id="sug-upload-wrap" class="p-3.5 rounded-2xl bg-pergamino-100 border border-pergamino-300 space-y-2 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="sug-archivo" class="text-xs font-semibold text-tinta-800">📷 Adjuntar fotografía o documento <span id="sug-archivo-hint" class="font-normal text-tinta-500">(opcional)</span></label>
+                <span class="font-mono text-[10px] font-bold text-oro-800">JPG · PNG · WEBP · PDF · Máx. 3 MB</span>
+              </div>
+              <input id="sug-archivo" name="archivo" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"
+                class="block w-full text-xs text-tinta-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border file:border-pergamino-300 file:text-xs file:font-bold file:bg-pergamino-50 file:text-tinta-900 hover:file:bg-oro-100 cursor-pointer">
+              <div id="sug-archivo-preview" class="hidden flex items-center justify-between gap-3 p-2 rounded-xl bg-pergamino-50 border border-pergamino-300">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img id="sug-archivo-thumb" src="" alt="Vista previa" class="hidden w-11 h-11 rounded-lg object-cover border border-pergamino-300 shrink-0">
+                  <span id="sug-archivo-pdf-icon" class="hidden w-11 h-11 rounded-lg bg-arcilla-100 text-arcilla-800 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">PDF</span>
+                  <div class="min-w-0">
+                    <div id="sug-archivo-name" class="text-xs font-semibold text-tinta-900 truncate"></div>
+                    <div id="sug-archivo-size" class="font-mono text-[10px] text-tinta-500"></div>
+                  </div>
+                </div>
+                <button id="sug-archivo-clear" type="button" class="px-2.5 py-1 rounded-lg bg-pergamino-200 hover:bg-arcilla-100 text-xs font-bold text-tinta-800 shrink-0" title="Quitar archivo">Quitar &times;</button>
+              </div>
             </div>
 
             <!-- Verificación anti-bots (Captcha matemático) -->
@@ -1080,6 +1101,89 @@
     const qEl = document.getElementById('sug-captcha-question');
     const ansEl = document.getElementById('sug-captcha-answer');
     const refreshBtn = document.getElementById('sug-captcha-refresh');
+    const catSel = document.getElementById('sug-categoria');
+    const uploadWrap = document.getElementById('sug-upload-wrap');
+    const archivoHint = document.getElementById('sug-archivo-hint');
+    const fileInp = document.getElementById('sug-archivo');
+    const filePrev = document.getElementById('sug-archivo-preview');
+    const fileThumb = document.getElementById('sug-archivo-thumb');
+    const filePdfIcon = document.getElementById('sug-archivo-pdf-icon');
+    const fileNameEl = document.getElementById('sug-archivo-name');
+    const fileSizeEl = document.getElementById('sug-archivo-size');
+    const fileClearBtn = document.getElementById('sug-archivo-clear');
+
+    const MAX_FILE_BYTES = 3 * 1024 * 1024; // 3 MB máximo
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+    let selectedAttachment = null;
+
+    function clearAttachment() {
+      selectedAttachment = null;
+      if (fileInp) fileInp.value = '';
+      if (filePrev) filePrev.classList.add('hidden');
+      if (fileThumb) { fileThumb.src = ''; fileThumb.classList.add('hidden'); }
+      if (filePdfIcon) filePdfIcon.classList.add('hidden');
+    }
+
+    function syncUploadHighlight() {
+      if (!catSel || !uploadWrap) return;
+      const isPhotoCat = catSel.value === 'Fotografía o documento para compartir';
+      uploadWrap.classList.toggle('border-oro-400', isPhotoCat);
+      uploadWrap.classList.toggle('border-pergamino-300', !isPhotoCat);
+      if (archivoHint) {
+        archivoHint.textContent = isPhotoCat ? '(recomendado para esta categoría)' : '(opcional)';
+      }
+    }
+
+    if (catSel) catSel.addEventListener('change', syncUploadHighlight);
+    if (fileClearBtn) fileClearBtn.addEventListener('click', clearAttachment);
+
+    if (fileInp) {
+      fileInp.addEventListener('change', () => {
+        const f = fileInp.files && fileInp.files[0];
+        if (!f) {
+          clearAttachment();
+          return;
+        }
+        if (!ALLOWED_TYPES.includes(f.type)) {
+          clearAttachment();
+          showStatus('Formato no permitido. Usa únicamente imágenes JPG, PNG, WEBP o documentos PDF.', true);
+          return;
+        }
+        if (f.size > MAX_FILE_BYTES) {
+          const mb = (f.size / (1024 * 1024)).toFixed(2);
+          clearAttachment();
+          showStatus(`El archivo pesa ${mb} MB y supera el límite máximo permitido de 3 MB.`, true);
+          return;
+        }
+        if (statusBox) statusBox.classList.add('hidden');
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : '';
+          selectedAttachment = {
+            filename: f.name,
+            contentType: f.type,
+            contentBase64: base64
+          };
+          if (fileNameEl) fileNameEl.textContent = f.name;
+          if (fileSizeEl) {
+            fileSizeEl.textContent = f.size >= 1024 * 1024
+              ? `${(f.size / (1024 * 1024)).toFixed(2)} MB`
+              : `${Math.max(1, Math.round(f.size / 1024))} KB`;
+          }
+          if (f.type.startsWith('image/') && fileThumb) {
+            fileThumb.src = dataUrl;
+            fileThumb.classList.remove('hidden');
+            if (filePdfIcon) filePdfIcon.classList.add('hidden');
+          } else {
+            if (fileThumb) fileThumb.classList.add('hidden');
+            if (filePdfIcon) filePdfIcon.classList.remove('hidden');
+          }
+          if (filePrev) filePrev.classList.remove('hidden');
+        };
+        reader.readAsDataURL(f);
+      });
+    }
 
     let capA = 3;
     let capB = 4;
@@ -1106,6 +1210,7 @@
     function openModal() {
       if (!modal) return;
       generateCaptcha();
+      syncUploadHighlight();
       if (statusBox) statusBox.classList.add('hidden');
       modal.classList.remove('hidden');
       const nombreInp = document.getElementById('sug-nombre');
@@ -1150,7 +1255,8 @@
           captchaA: capA,
           captchaB: capB,
           captchaAnswer: ansVal,
-          pagina: document.title || window.location.pathname
+          pagina: document.title || window.location.pathname,
+          adjunto: selectedAttachment
         };
 
         if (submitBtn) {
@@ -1171,6 +1277,8 @@
           }
           showStatus(data.message || '¡Gracias! Tu sugerencia fue enviada correctamente.', false);
           form.reset();
+          clearAttachment();
+          syncUploadHighlight();
           generateCaptcha();
           if (typeof window.gtag === 'function') {
             window.gtag('event', 'sugerencia_enviada', { categoria: payload.categoria });
