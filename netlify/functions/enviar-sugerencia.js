@@ -112,7 +112,7 @@ exports.handler = async function (event) {
 
   const smtpUser = (process.env.SMTP_USER || 'yisebell.pruebas@gmail.com').trim();
   const smtpPass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
-  const smtpTo = (process.env.SMTP_TO || 'yisebell.pruebas@gmail.com').trim();
+  const smtpTo = (process.env.SMTP_TO || 'yisebell@gmail.com').trim();
 
   if (!smtpPass) {
     return {
